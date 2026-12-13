@@ -30,7 +30,7 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
     env( "REAL_ALLOWED_IP" )
-]
+] + env.list("LAN_ALLOWED_HOSTS", default=[])
 
 INTERNAL_IPS = [
     "127.0.0.1",
