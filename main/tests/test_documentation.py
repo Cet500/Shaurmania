@@ -9,7 +9,8 @@ class DocumentationTestCase( TestCase ):
 		required_files = [
 			'LICENSE',
 			'README.md',
-			'requirements.txt',
+			'pyproject.toml',
+			'uv.lock',
 			'.env.example',
 		]
 

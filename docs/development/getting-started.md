@@ -9,11 +9,9 @@
 ```bash
 git clone https://github.com/Cet500/Shaurmania
 cd Shaurmania
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# или
-venv\Scripts\activate  # Windows
-pip install -r requirements.txt
+uv sync --locked
+source .venv/bin/activate  # Linux/macOS
+# или .\.venv\Scripts\Activate.ps1 в PowerShell
 ```
 
 ### 2. Настройка .env

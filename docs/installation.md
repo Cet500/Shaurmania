@@ -4,15 +4,10 @@
 
 ### Системные требования
 
-- **Python 3.12+**
-- **pip** или **uv** (для ускоренной установки)
+- **Python 3.13+**
+- **uv**
 - **SQLite3** (встроен в Python)
 - **Git** (для клонирования репозитория)
-
-### Опционально
-
-- **UV** — быстрый менеджер пакетов Python
-- **Virtualenv** — для изоляции окружения
 
 ## Установка
 
@@ -23,52 +18,32 @@ git clone https://github.com/Cet500/Shaurmania
 cd Shaurmania
 ```
 
-### 2. Создание виртуального окружения
+### 2. Установка зависимостей
 
-**Windows:**
-
-```bash
-python -m venv venv
-venv\Scripts\activate
-```
-
-**Linux/Mac:**
+Установите зависимости из `uv.lock` в окружение `.venv`:
 
 ```bash
-python -m venv venv
-source venv/bin/activate
+uv sync --locked
+source .venv/bin/activate  # Linux/macOS
+# или .\.venv\Scripts\Activate.ps1 в PowerShell
 ```
 
-### 3. Установка зависимостей
-
-**Стандартная установка:**
-
-```bash
-pip install -r requirements.txt
-```
-
-**С использованием UV (быстрее):**
-
-```bash
-uv pip install -r requirements.txt
-```
-
-### 4. Настройка переменных окружения
+### 3. Настройка переменных окружения
 
 Создайте файл `.env` в корне проекта на основе `.env.example` и установите
 там реальные данные.
 
-### 5. Применение миграций
+### 4. Применение миграций
 
 ```bash
 python manage.py migrate
 ```
 
-### 6. Загрузка тестовых данных
+### 5. Загрузка тестовых данных
 
 См. раздел [Управление данными](#управление-данными)
 
-### 7. Создание суперпользователя
+### 6. Создание суперпользователя
 
 ```bash
 python manage.py createsuperuser

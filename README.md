@@ -34,7 +34,7 @@
 
 | Часть сайта               | Технология                  |
 |---------------------------|-----------------------------|
-| **Backend**               | Django 6.0                  |
+| **Backend**               | Django 6.1                  |
 | **База данных**           | SQLite3                     |
 | **Шаблоны**               | Jinja2 (через django-jinja) |
 | **Обработка изображений** | django-imagekit             |
@@ -45,8 +45,7 @@
 ## 📦 Требования
 
 - Python 3.13+
-- venv
-- UV (менеджер пакетов)
+- uv
 - SQLite
 
 
@@ -58,41 +57,23 @@
    cd Shaurmania
    ```
 
-2. **Создайте виртуальное окружение**
+2. **Установите зависимости из `uv.lock` в окружение `.venv`:**
    ```bash
-   uv venv
-   
-   # Если UV нет
-   
-   # Windows
-   python -m venv .venv
-   # Linux/Mac
-   python3 -m venv .venv
+   uv sync --locked
+   source .venv/bin/activate  # Linux/macOS
+   # или .\.venv\Scripts\Activate.ps1 в PowerShell
    ```
 
-3. **Установите зависимости через UV:**
-   ```
-   # Windows
-   source .venv\Scripts\activate
-   # Linux/Mac
-   source .venv/bin/activate
-   
-   # Если UV нет
-   pip install uv
-   
-   uv sync
-   ```
+3. **Создайте файл `.env` в корне проекта согласно файлу `.env.example`**
 
-4. **Создайте файл `.env` в корне проекта согласно файлу `.env.example`**
-
-5. **Примените миграции:**
+4. **Примените миграции:**
    ```bash
    python manage.py migrate
    ```
 
-6. **Загрузите тестовые данные (раздел управление данными)**
+5. **Загрузите тестовые данные (раздел управление данными)**
 
-7. **Создайте суперпользователя:**
+6. **Создайте суперпользователя:**
    ```bash
    python manage.py createsuperuser
    ```
@@ -170,7 +151,8 @@ Shaurmania/
 ├── .gitigone          # Запрещённые для коммита файлы
 ├── manage.py          # Django management script
 ├── README.md          # Этот файл
-└── requirements.txt   # Требуемые python-пакеты
+├── pyproject.toml     # Прямые Python-зависимости
+└── uv.lock            # Зафиксированные версии всех зависимостей
 ```
 
 

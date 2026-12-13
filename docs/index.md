@@ -1,6 +1,6 @@
 # Shaurmania — Шаурма для всех!
 
-Django 6.0 проект для заказа шаурмы с доставкой.
+Django 6.1 проект для заказа шаурмы с доставкой.
 
 **Backend:** SQLite3, Jinja2, aiogram 3.x Telegram-бот.  
 **Поддержка:** админки, API, геоданных, системы безопасности.
@@ -65,14 +65,10 @@ Django 6.0 проект для заказа шаурмы с доставкой.
 git clone https://github.com/Cet500/Shaurmania
 cd Shaurmania
 
-# Создание виртуального окружения
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# или
-venv\Scripts\activate  # Windows
-
-# Установка зависимостей
-pip install -r requirements.txt
+# Установка зависимостей в .venv
+uv sync --locked
+source .venv/bin/activate  # Linux/macOS
+# или .\.venv\Scripts\Activate.ps1 в PowerShell
 
 # Настройка .env файла
 cp .env.example .env
@@ -94,7 +90,7 @@ python manage.py runserver
 
 | Компонент                 | Технология                  |
 |---------------------------|-----------------------------|
-| **Backend**               | Django 6.0                  |
+| **Backend**               | Django 6.1                  |
 | **База данных**           | SQLite3                     |
 | **Шаблоны**               | Jinja2 (через django-jinja) |
 | **Обработка изображений** | django-imagekit             |
