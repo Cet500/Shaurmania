@@ -27,6 +27,8 @@
 .block-columns-item{
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
     border-radius: 10px;
     padding: 10px;
 }
@@ -58,12 +60,19 @@
 .block-shaurma__content{
     display: flex;
     flex-direction: column;
+    min-width: 0;
     row-gap: 8px;
     color: #000;
 }
 .block-shaurma > img {
     width: 35%;
-    display: inline-flex;
+    height: auto;
+    flex-shrink: 0;
+}
+.block-shaurma__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 .block-shaurma .description{
     display: -webkit-box;
@@ -87,7 +96,8 @@
     align-items: center;
 }
 .block-sale .btn{
-    width: max( 200px, 40% );
+    box-sizing: border-box;
+    width: min(100%, max(220px, calc(40% + 20px)));
 }
 
 /* ------------------ block of document ----------------- */
@@ -144,4 +154,62 @@
     color: var(--clr-white);
     font-size: 20px;
     text-decoration: none;
+}
+
+@media screen and (max-width: 768px) {
+    .block-columns-3 .block-columns-item {
+        width: calc((100% - 50px) / 2);
+    }
+
+    .block-shaurma {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .block-shaurma > img {
+        width: min(65%, 220px);
+        align-self: center;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .block-columns-2 .block-columns-item {
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .block-shaurma {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .block-shaurma > img {
+        width: 30%;
+    }
+
+    .block-document,
+    .block-document-modern {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 20px;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .block-columns-3 .block-columns-item {
+        box-sizing: border-box;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    .block-shaurma {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .block-shaurma > img {
+        width: 50%;
+    }
 }

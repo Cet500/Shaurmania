@@ -106,3 +106,34 @@
 .order-history-card ul {
     margin: 8px 0 0 20px;
 }
+
+@media screen and (max-width: 768px) {
+    .wrapper {
+        flex-direction: column;
+        overflow-wrap: anywhere;
+    }
+
+    .user__pic,
+    .user__stats {
+        width: 100%;
+    }
+
+    .user__pic {
+        border-right: 0;
+        border-bottom: 2px solid rgb(255, 170, 22);
+        padding-bottom: 16px;
+    }
+
+    .user__pic-img {
+        max-width: 60%;
+    }
+
+    .user__stats-order-btn {
+        padding-inline: 16px;
+    }
+
+    .order-history-summary {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+}

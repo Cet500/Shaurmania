@@ -30,6 +30,20 @@
 }
 .part-location__data{
 	width: 100%;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 600px) {
+	.part-location {
+		flex-direction: column;
+		padding: 14px;
+		width: auto;
+	}
+
+	.part-location__image {
+		width: 100%;
+	}
 }
 
 /* ------------------- data of location ----------------- */

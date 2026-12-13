@@ -1,12 +1,18 @@
 .catalog_wrapper{
-    gap: 15px;
+    --catalog-gap: 15px;
+    --catalog-columns: 3;
+    gap: var(--catalog-gap);
 }
 .catalog_wrapper .catalog{
-    width: calc(calc(100% - 102px) / 3);
+    box-sizing: border-box;
+    flex: 0 0 calc((100% - (var(--catalog-columns) - 1) * var(--catalog-gap)) / var(--catalog-columns));
+    min-width: 0;
+    overflow-wrap: anywhere;
     background-color: #ffe7d4;
     border: 2px solid #ff7433;
 }
 .catalog_name{
+    flex-basis: 100%;
     text-align: center;
     font-size: 22px;
     margin-top: 15px;
@@ -31,8 +37,22 @@
 .catalog_button{
     text-align: center;
     font-weight: 500;
-    justify-content: justify-end;
+}
+.catalog_button .btn_catalog {
+    padding-inline: 10px;
 }
 .basket{
     margin-left: 8px;
+}
+
+@media screen and (max-width: 768px) {
+    .catalog_wrapper {
+        --catalog-columns: 2;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .catalog_wrapper {
+        --catalog-columns: 1;
+    }
 }

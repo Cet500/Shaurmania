@@ -103,6 +103,7 @@
 }
 
 .cart-summary .btn-pay {
+    box-sizing: border-box;
     width: 100%;
     text-align: center;
 }
@@ -117,6 +118,38 @@
 
 @media screen and (max-width: 980px) {
     .cart-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .cart-item {
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .cart-item-image {
+        width: 90px;
+        height: 80px;
+    }
+
+    .cart-item-title {
+        overflow-wrap: anywhere;
+    }
+
+    .cart-item-right {
+        grid-column: 1 / -1;
+        flex-flow: row wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .cart-item-total {
+        margin-bottom: 0;
+    }
+
+    .cart-item-right .btn {
+        min-width: 0;
     }
 }

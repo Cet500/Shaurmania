@@ -19,3 +19,18 @@
 h2 {
     padding-top: 10px
 }
+
+@media screen and (max-width: 768px) {
+    .block-product {
+        box-sizing: border-box;
+        width: 100%;
+        margin: 10px 0;
+        padding: 16px;
+    }
+
+    .block-product .block-columns-2 .block-columns-item {
+        box-sizing: border-box;
+        width: 100%;
+        margin: 0;
+    }
+}

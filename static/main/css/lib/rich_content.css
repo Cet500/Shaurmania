@@ -8,3 +8,11 @@
 .rich-content ul{
 	margin: 16px 0 16px 40px;
 }
+.rich-content img,
+.rich-content video {
+	max-width: 100%;
+	height: auto;
+}
+.rich-content iframe {
+	max-width: 100%;
+}

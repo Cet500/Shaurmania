@@ -30,3 +30,19 @@
 .about-chef{
     width: 100%;
 }
+
+@media screen and (max-width: 768px) {
+    .block-about {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .block-about__advantages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .block-about__advantages {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

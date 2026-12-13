@@ -17,3 +17,19 @@
     margin: 10px;
     padding: 75px 16px;
 }
+
+@media screen and (max-width: 768px) {
+    .block-stock {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .part-stock_image {
+        width: 100%;
+    }
+
+    .block-stock-text {
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+    }
+}

@@ -88,6 +88,20 @@
 .form .form__row .form__button:hover {
     background: var(--clr-sand);
 }
+
+@media screen and (max-width: 480px) {
+    .form {
+        padding: 18px 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .form-wrapper__title {
+        height: auto;
+        min-height: 80px;
+        padding: 8px;
+        font-size: 24px;
+    }
+}
 .form .form__row .form__button:active {
     background: var(--clr-red);
 }

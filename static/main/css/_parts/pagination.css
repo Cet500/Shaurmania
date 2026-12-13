@@ -1,4 +1,11 @@
 .pagination{
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 6px;
+	box-sizing: border-box;
+	max-width: 100%;
 	width: max-content;
 	margin: 20px auto;
 	padding: 8px;

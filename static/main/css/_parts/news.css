@@ -30,7 +30,8 @@
 	border-radius: 10px
 }
 .part-news__data{
-
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 /* --------------------- data of news ------------------- */
@@ -46,7 +47,19 @@
 
 .part-news__tags{
 	display: flex;
+	flex-wrap: wrap;
 	gap: 8px
+}
+
+@media screen and (max-width: 600px) {
+	.part-news {
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.part-news__image {
+		width: 100%;
+	}
 }
 .part-news__tags .tag{
 	text-decoration: none;

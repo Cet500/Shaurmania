@@ -30,9 +30,23 @@
     width: 96px;
 	height: 96px;
 	border-radius: 50px;
+	flex-shrink: 0;
 }
 .part-comment__body{
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
 
+@media screen and (max-width: 480px) {
+	.part-comment {
+		gap: 10px;
+		align-items: flex-start;
+	}
+
+	.part-comment__avatar {
+		width: 48px;
+		height: 48px;
+	}
 }
 
 /* -------------------- body of comment ----------------- */

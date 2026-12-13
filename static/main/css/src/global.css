@@ -7,12 +7,13 @@
     padding: 0;
 }
 :root{
-    --site-width: 1200px
+    --site-width: min(1200px, calc(100% - 24px));
 }
 .body{
     margin: 0;
     padding: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     min-height: 100vh;
     font-family: Verdana, Geneva, Tahoma, sans-serif
@@ -52,6 +53,15 @@
     font-size: 32px;
 }
 
+.header .logo,
+.header-nav {
+    flex-shrink: 0;
+}
+
+.header .header-toggle {
+    display: none;
+}
+
 /* ---------------------- part nav ---------------------- */
 
 .nav {
@@ -63,6 +73,12 @@
     align-items: center;
     list-style: none;
     gap: 4px;
+}
+.header-nav .nav {
+    flex-wrap: nowrap;
+}
+.header-nav .nav-item__btn {
+    white-space: nowrap;
 }
 .nav__item{}
 .nav__item:first-child .nav-item__btn{
@@ -93,13 +109,16 @@
 
 .nav-item__btn-cart {
     position: relative;
-    padding-right: 28px;
+}
+
+.nav__item:last-child .nav-item__btn-cart {
+    padding-right: 34px;
 }
 
 .nav-item__btn-cart [data-cart-count] {
     position: absolute;
-    top: -6px;
-    right: -6px;
+    top: 50%;
+    right: 4px;
     min-width: 18px;
     height: 18px;
     border-radius: 50%;
@@ -109,6 +128,7 @@
     line-height: 18px;
     text-align: center;
     padding: 0 4px;
+    transform: translateY(-50%);
 }
 
 /* --------------------- part user-menu ----------------- */
@@ -117,6 +137,8 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
+    max-width: 180px;
     padding: 3px 10px 3px 3px;
     border-radius: 27px;
     text-decoration: none;
@@ -127,6 +149,13 @@
     width: 48px;
     height: 48px;
     border-radius: 24px;
+    flex-shrink: 0;
+}
+.user-menu span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .btn-cart-counter {
@@ -207,13 +236,15 @@
 
 @media screen and (max-width: 1300px) {
     :root{
-        --site-width: 1000px;
+        --site-width: min(1000px, calc(100% - 24px));
     }
     .header__inner,
     .main__inner,
     .footer__inner{
-        width: var(--site-width);
         margin: 5px auto;
+    }
+    .header__inner {
+        width: min(1100px, calc(100% - 24px));
     }
     .nav {
         gap: 3px;
@@ -223,44 +254,90 @@
     }
 }
 
+@media screen and (max-width: 1100px) {
+    .header__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, auto);
+        gap: 8px;
+    }
+    .header .logo h1 {
+        font-size: clamp(16px, 5vw, 26px);
+    }
+    .header .logo img,
+    .header .user-menu img {
+        width: 34px;
+        height: 34px;
+    }
+    .header .user-menu {
+        grid-column: 3;
+        grid-row: 1;
+        gap: 5px;
+        padding-right: 7px;
+        font-size: 14px;
+    }
+    .header-toggle:not([hidden]) {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        border: 0;
+        border-radius: 10px;
+        cursor: pointer;
+        font: inherit;
+        white-space: nowrap;
+    }
+    .header-nav {
+        grid-column: 1 / -1;
+    }
+    .header-toggle[aria-expanded="false"]:not([hidden]) ~ .header-nav {
+        display: none;
+    }
+    .header-nav .nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        padding-bottom: 4px;
+    }
+    .header-nav .nav-item__btn {
+        display: block;
+        border-radius: 8px;
+    }
+}
+
 @media screen and (max-width: 768px) {
     :root{
-        --site-width: 600px;
+        --site-width: min(600px, calc(100% - 24px));
     }
     .header__inner,
     .main__inner,
-    .footer__inner{
-        width: var(--site-width);
+    .footer__inner {
         margin: 10px auto;
+    }
+    .header__inner {
+        width: var(--site-width);
+    }
+    .footer_row {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .footer_row .nav {
+        justify-content: flex-start;
+    }
+    .footer__bottom {
+        text-align: center;
     }
 }
 
 @media screen and (max-width: 480px) {
-    :root{
-        --site-width: 300px;
-    }
     .header__inner,
-    .main__inner,
-    .footer__inner{
-        width: var(--site-width);
-        margin: 10px auto;
+    .header .logo {
+        gap: 6px;
     }
-}
-
-@media screen and (max-width: 320px) {
-    :root{
-        --site-width: 200px;
+    .header .logo img,
+    .header .user-menu img {
+        width: 30px;
+        height: 30px;
     }
-    .header__inner,
-    .main__inner,
-    .footer__inner{
-        width: var(--site-width);
-        margin: 10px auto;
-    }
-}
-
-@media screen and (max-width: 768px) {
-    .logo h1{
-        font-size: 30px;
+    .header-toggle:not([hidden]) {
+        font-size: 14px;
     }
 }

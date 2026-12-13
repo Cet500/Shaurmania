@@ -29,3 +29,19 @@
     width: 50%;
     border-radius: 26px;
 }
+
+@media screen and (max-width: 768px) {
+    .block-location {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .block-location__image {
+        width: 100%;
+    }
+
+    .block-location__text {
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+    }
+}
