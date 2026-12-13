@@ -11,30 +11,6 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.AddField(
-            model_name='cart',
-            name='created_at',
-            field=models.DateTimeField(auto_now_add=True, default=None, verbose_name='Добавлено'),
-            preserve_default=False,
-        ),
-        migrations.AddField(
-            model_name='cart',
-            name='updated_at',
-            field=models.DateTimeField(auto_now=True, verbose_name='Обновлено'),
-        ),
-        migrations.AlterField(
-            model_name='cart',
-            name='user',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to='main.user', verbose_name='Пользователь'),
-        ),
-        migrations.AddConstraint(
-            model_name='cart',
-            constraint=models.UniqueConstraint(fields=('user', 'item'), name='uniq_cart_user_item'),
-        ),
-        migrations.AddConstraint(
-            model_name='cart',
-            constraint=models.UniqueConstraint(fields=('session_key', 'item'), name='uniq_cart_session_item'),
-        ),
         migrations.AlterModelOptions(
             name='cart',
             options={'ordering': ['-updated_at'], 'verbose_name': 'корзина', 'verbose_name_plural': 'корзины'},

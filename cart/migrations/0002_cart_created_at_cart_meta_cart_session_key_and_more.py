@@ -6,6 +6,20 @@ from django.conf import settings
 from django.db import migrations, models
 
 
+def merge_duplicate_cart_rows(apps, schema_editor):
+    cart_rows = apps.get_model('cart', 'Cart').objects.using(schema_editor.connection.alias)
+    duplicates = list(
+        cart_rows.filter(user_id__isnull=False)
+        .values('user_id', 'item_id')
+        .annotate(row_count=models.Count('pk'), first_id=models.Min('pk'), quantity=models.Sum('quanity'))
+        .filter(row_count__gt=1)
+    )
+    for group in duplicates:
+        rows = cart_rows.filter(user_id=group['user_id'], item_id=group['item_id'])
+        rows.filter(pk=group['first_id']).update(quanity=group['quantity'])
+        rows.exclude(pk=group['first_id']).delete()
+
+
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -41,6 +55,7 @@ class Migration(migrations.Migration):
             name='user',
             field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL, verbose_name='Пользователь'),
         ),
+        migrations.RunPython(merge_duplicate_cart_rows, migrations.RunPython.noop),
         migrations.AddConstraint(
             model_name='cart',
             constraint=models.UniqueConstraint(fields=('user', 'item'), name='uniq_cart_user_item'),
