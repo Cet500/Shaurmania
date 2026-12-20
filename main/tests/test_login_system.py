@@ -16,6 +16,8 @@ class SignUpFormTest(TestCase):
 		self.assertTrue(form.is_valid())
 		user = form.save()
 		self.assertEqual(user.username, "sergey")
+		user.refresh_from_db()
+		self.assertEqual(user.name, "Sergey")
 		self.assertTrue(User.objects.filter(username="sergey").exists())
 
 	def test_passwords_must_match(self):

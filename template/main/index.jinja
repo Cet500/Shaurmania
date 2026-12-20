@@ -1,93 +1,65 @@
 {% extends 'main/base.jinja' %}
 
-
 {% block title %}Главная{% endblock %}
 
-
 {% block links %}
-    <link rel="stylesheet" href="{{ static( 'main/css/src/index.css' ) }}">
+    <link rel="stylesheet" href="{{ static('main/css/lib/content_cards.css') }}">
+    <link rel="stylesheet" href="{{ static('main/css/src/catalog.css') }}">
+    <link rel="stylesheet" href="{{ static('main/css/src/index.css') }}">
 {% endblock %}
 
-
 {% block main %}
-    <h2 class="h1 text-center font-comfortaa-500">Лучшая шаурма в мире</h2>
-
-
-
-    <div class="block block-columns block-columns-2">
-        {% for food in shaurma %}
-            <div class="block-columns-item block-shaurma font-comfortaa-400">
-                <img src="{{ food.thumbnail_sm.url }}" alt="{{ food.name }}">
-                <div class="block-shaurma__content">
-                    <h3>{{ food.name }}</h3>
-                    <p class="description">{{ food.compound }}</p>
-                    <p class="price">{{ food.price }}₽ / {{ food.weight }}гр</p>
-                    <div class="block-shaurma__actions">
-                        {% set food_qty = cart_quantities.get(food.id, 0) %}
-                        <a class="btn"
-                           href="{{ url( 'cart_add', food.id ) }}"
-                           data-cart-action="add"
-                           data-cart-item="{{ food.id }}">
-                            В корзину
-                            <span class="btn-cart-counter"
-                                  data-cart-inline-qty
-                                  data-cart-item="{{ food.id }}"
-                                  {% if not food_qty %}style="display: none;"{% endif %}>
-                                {{ food_qty }}
-                            </span>
-                        </a>
-                        <a class="btn" href="{{ url( 'product', slug=food.slug ) }}">Подробнее</a>
-                    </div>
-                </div>
+    <section class="home-intro">
+        <div>
+            <h1 class="font-comfortaa-500">Лучшая шаурма в мире</h1>
+            <div class="home-actions">
+                <a class="btn" href="{{ url('catalog') }}">Смотреть меню <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <a class="btn" href="{{ url('stocks') }}">Все акции</a>
             </div>
-        {% endfor %}
-    </div>
-
-    <h2 class="h2 text-center font-comfortaa-400">Текущие акции</h2>
-
-    <div class="block block-columns block-columns-2">
-	    {% for stock in stocks %}
-	        <div class="block-columns-item grad-sand-orange block-sale">
-	            <h3 class="text-big">{{ stock.name }}</h3>
-		        <p>{{ stock.short_text }}</p>
-	            <a href="{{ url( 'stocks' ) }}" class="btn">Подробнее</a>
-	        </div>
-	    {% endfor %}
-    </div>
-
-    <h2 class="h2 text-center font-comfortaa-400">Приходите за покупками</h2>
-
-    <div class="block block-columns block-columns-2">
-        <div class="block-columns-item grad-sand-orange block-sale">
-            <p>Наше ШаурМания на Болоте шрека.</p>
-            <a href="{{ url( 'locations' ) }}" class="btn">За покупками</a>
         </div>
+        <img src="{{ static('main/img/images/shaurma_about_1.png') }}" alt="">
+    </section>
 
-        <div class="block-columns-item grad-sand-orange block-sale">
-            <p>Наше ШаурМания на Звезде смерти.</p>
-            <a href="{{ url( 'locations' ) }}" class="btn">За покупками</a>
-        </div>
+    {% if shaurma %}
+        <section class="home-section catalog-section">
+            <div class="home-heading">
+                <h2 class="offers__title font-comfortaa-500">Рекомендуем</h2>
+                <a href="{{ url('catalog') }}">Весь каталог <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="home-products">
+                {% for food in shaurma %}
+                    {% include 'main/_parts/catalog_card.jinja' %}
+                {% endfor %}
+            </div>
+        </section>
+        <script src="{{ static('main/js/src/cart.js') }}?v=3"></script>
+    {% endif %}
 
-        <div class="block-columns-item grad-sand-orange block-sale">
-            <p>Наше ШаурМания на Пушкина 22.</p>
-            <a href="{{ url( 'locations' ) }}" class="btn">За покупками</a>
-        </div>
+    {% if stocks %}
+        <section class="home-section">
+            <div class="home-heading">
+                <h2 class="offers__title font-comfortaa-500">Текущие акции</h2>
+                <a href="{{ url('stocks') }}">Все акции <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="cards-grid">
+                {% for stock in stocks %}
+                    {% include 'main/_parts/stock_card.jinja' %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
 
-        <div class="block-columns-item grad-sand-orange block-sale">
-            <p>Наше ШаурМания в Дворце Путина.</p>
-            <a href="{{ url( 'locations' ) }}" class="btn">За покупками</a>
-        </div>
-
-        <div class="block-columns-item grad-sand-orange block-sale">
-            <p>Наше ШаурМания на Ленина 5. </p>
-            <a href="{{ url( 'locations' ) }}" class="btn">За покупками</a>
-        </div>
-
-        <div class="block-columns-item grad-sand-orange block-sale">
-            <p>Наше ШаурМания на Сталина 8. </p>
-            <a href="{{ url( 'locations' ) }}" class="btn">За покупками</a>
-        </div>
-    </div>
-
-    <script src="{{ static( 'main/js/src/cart.js' ) }}"></script>
+    {% if locations %}
+        <section class="home-section home-locations">
+            <div class="home-heading">
+                <h2 class="offers__title font-comfortaa-500">Наши заведения</h2>
+                <a href="{{ url('locations') }}">Все адреса <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="cards-grid">
+                {% for location in locations %}
+                    {% include 'main/_parts/location.jinja' %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
 {% endblock %}

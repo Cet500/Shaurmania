@@ -1,8 +1,10 @@
 from django.shortcuts import render
 
 from django.db.models import Count
+from django.utils.timezone import localdate
 
-from main.models import Review, Shaurma, ShaurmaCategory, Stock, ShaurmaImage
+from main.models import Location, Review, Shaurma, ShaurmaCategory, Stock, ShaurmaImage
+from main.search import search_products
 from cart.models import Order
 from cart.models import Cart
 
@@ -25,7 +27,8 @@ def index( request ):
 	except (TypeError, ValueError):
 		limit = 6
 
-	stocks = Stock.objects.all()
+	today = localdate()
+	stocks = Stock.objects.filter(date_start__lte=today, date_end__gte=today).order_by('date_end', 'pk')[:3]
 
 	if mode == 'featured':
 		shaurma = Shaurma.objects.filter(is_featured=True, is_available=True)[:limit]
@@ -40,16 +43,17 @@ def index( request ):
 	ctx = {
 		'shaurma': shaurma,
 		'stocks': stocks,
+		'locations': Location.objects.order_by('-created_at', '-pk')[:3],
 		'cart_quantities': _get_cart_quantity_map(request),
 	}
 	return render( request, 'main/index.jinja', context = ctx )
 
 
 def catalog(request):
-	shaurma = ShaurmaCategory.objects.all()
+	categories = ShaurmaCategory.objects.prefetch_related('shaurmas')
 
 	ctx = {
-		'shaurma': shaurma,
+		'categories': [category for category in categories if category.shaurmas.all()],
 		'cart_quantities': _get_cart_quantity_map(request),
 	}
 	return render( request, 'main/catalog.jinja', context = ctx )
@@ -71,25 +75,18 @@ def product( request, slug ):
 
 
 def search(request):
-	if 'search' in request.GET:
-		query = request.GET['search']
+	query = request.GET.get('search', '').strip()
+	ctx = {'query': query}
 
-		if query:
-			finded_rows = Shaurma.objects.filter( name__icontains = query )
-
-			ctx = {
-				'search': f'Найдено по запросу "{query}"',
-				'finded_rows': finded_rows
-			}
-
+	if query:
+		results = search_products(query)
+		if results:
+			ctx['search'] = f'Найдено по запросу "{query}"'
+			ctx['shaurma'] = results
+			ctx['cart_quantities'] = _get_cart_quantity_map(request)
 		else:
-			ctx = {
-				'search': 'Пустой запрос, искать нечего'
-			}
-
+			ctx['search'] = f'По запросу "{query}" ничего не найдено'
 	else:
-		ctx = {
-			'search': 'Введите запрос'
-		}
+		ctx['search'] = 'Пустой запрос, искать нечего' if 'search' in request.GET else 'Введите запрос'
 
-	return render( request, 'main/search.jinja', context = ctx )
+	return render(request, 'main/search.jinja', context=ctx)

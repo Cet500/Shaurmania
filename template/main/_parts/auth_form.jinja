@@ -1,0 +1,68 @@
+{% extends 'main/base.jinja' %}
+
+{% block title %}{{ 'Регистрация' if registration else 'Вход' }}{% endblock %}
+
+{% block links %}
+    <link rel="stylesheet" href="{{ static('main/css/src/auth.css') }}">
+{% endblock %}
+
+{% macro input_row(field, label, icon) %}
+    <div class="auth-field">
+        <label for="{{ field.id_for_label }}">{{ label }}</label>
+        <div class="auth-input">
+            <i class="fa-solid fa-{{ icon }}" aria-hidden="true"></i>
+            {{ field }}
+            {% if field.field.widget.input_type == 'password' %}
+                <button type="button" aria-controls="{{ field.id_for_label }}" aria-label="Показать пароль" hidden>
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
+            {% endif %}
+        </div>
+        {% if field.errors %}
+            <div class="auth-errors" id="{{ field.id_for_label }}_error" role="alert">{{ field.errors }}</div>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{% block main %}
+    <section class="auth-card">
+        <h1 class="font-comfortaa-500">{{ 'Регистрация' if registration else 'Вход в аккаунт' }}</h1>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {% if form.non_field_errors() %}
+                <div class="auth-errors" role="alert">{{ form.non_field_errors() }}</div>
+            {% endif %}
+            {% if registration %}
+                {{ input_row(form.name, 'Имя', 'user') }}
+            {% endif %}
+            {{ input_row(form.username, 'Логин', 'at') }}
+            {% if registration %}
+                {{ input_row(form.email, 'Электронная почта', 'envelope') }}
+                {{ input_row(form.password1, 'Пароль', 'lock') }}
+                {{ input_row(form.password2, 'Повторите пароль', 'lock') }}
+            {% else %}
+                {{ input_row(form.password, 'Пароль', 'lock') }}
+            {% endif %}
+            <button type="submit" class="auth-submit">{{ 'Зарегистрироваться' if registration else 'Войти' }}</button>
+        </form>
+        <p>
+            {% if registration %}
+                Уже есть аккаунт? <a href="{{ url('login') }}">Войти</a>
+            {% else %}
+                Нет аккаунта? <a href="{{ url('reg') }}">Зарегистрироваться</a>
+            {% endif %}
+        </p>
+    </section>
+    <script>
+        document.querySelectorAll('.auth-input button').forEach(button => {
+            const field = document.getElementById(button.getAttribute('aria-controls'));
+            button.hidden = false;
+            button.addEventListener('click', () => {
+                const show = field.type === 'password';
+                field.type = show ? 'text' : 'password';
+                button.setAttribute('aria-label', show ? 'Скрыть пароль' : 'Показать пароль');
+                button.querySelector('i').className = show ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+            });
+        });
+    </script>
+{% endblock %}

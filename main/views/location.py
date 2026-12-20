@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from django.core.paginator import Paginator
 from django.http import HttpResponse
 from django.template.loader import render_to_string
@@ -27,7 +27,7 @@ def locations( request ):
 
 
 def location( request, slug ):
-	location_detail = Location.objects.get( slug = slug )
+	location_detail = get_object_or_404(Location, slug=slug)
 
 	ctx = {
 		'location_detail': location_detail,

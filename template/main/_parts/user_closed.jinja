@@ -1,14 +1,16 @@
-{% extends "main/base.jinja" %}
+{% extends 'main/base.jinja' %}
 
-
-{% block title%}Профиль{% endblock %}
-
+{% block title %}Закрытый профиль{% endblock %}
 
 {% block links %}
-    <link rel="stylesheet" href="{{ static( 'main/css/src/user.css' ) }}">
+    <link rel="stylesheet" href="{{ static('main/css/src/user.css') }}">
 {% endblock %}
 
-
 {% block main %}
-	<h2 class="text-center">Этот пользователь предпочел скрыть свой профиль.</h2>
+    <section class="profile profile-panel profile-empty">
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        <h1 class="font-comfortaa-500">Профиль закрыт</h1>
+        <p>Пользователь скрыл свой профиль.</p>
+        <a class="btn profile-catalog" href="{{ url('catalog') }}">Перейти в каталог</a>
+    </section>
 {% endblock %}

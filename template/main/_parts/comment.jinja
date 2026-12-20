@@ -1,51 +1,23 @@
-<div class="part-comment">
-	{% if IS_HALLOWEEN %}
-		<img src="{{ static( 'main/img/events/halloween/avatar.png' ) }}" alt="" class="part-comment__avatar">
-	{% else %}
-		<img src="{{ static( 'main/img/avatar/avatar_' ) }}{{ random_image_url() }}" alt="" class="part-comment__avatar">
-	{% endif %}
+<article class="part-comment">
+    {% if IS_HALLOWEEN %}
+        <img src="{{ static('main/img/events/halloween/avatar.png') }}" alt="" class="part-comment__avatar" loading="lazy">
+    {% else %}
+        <img src="{{ static('main/img/avatar/avatar_') }}{{ random_image_url() }}" alt="" class="part-comment__avatar" loading="lazy">
+    {% endif %}
 
-	<div class="part-comment__body">
-		<h3 class="part-comment-body__name">
-			{{ review.name }}
-		</h3>
-
-		{% if IS_HALLOWEEN %}
-			<span class="part-comment-body__stars">
-			    {% if review.stars == 5 %}
-			        <i class="fa-solid fa-jack-o-lantern"></i> <i class="fa-solid fa-jack-o-lantern"></i> <i class="fa-solid fa-jack-o-lantern"></i> <i class="fa-solid fa-jack-o-lantern"></i> <i class="fa-solid fa-jack-o-lantern"></i>
-			    {% elif review.stars == 4 %}
-			        <i class="fa-solid fa-jack-o-lantern"></i> <i class="fa-solid fa-jack-o-lantern"></i> <i class="fa-solid fa-jack-o-lantern"></i> <i class="fa-solid fa-jack-o-lantern"></i>
-			    {% elif review.stars == 3 %}
-			        <i class="fa-solid fa-jack-o-lantern"></i> <i class="fa-solid fa-jack-o-lantern"></i> <i class="fa-solid fa-jack-o-lantern"></i>
-			    {% elif review.stars == 2 %}
-			        <i class="fa-solid fa-jack-o-lantern"></i> <i class="fa-solid fa-jack-o-lantern"></i>
-			    {% elif review.stars == 1 %}
-			        <i class="fa-solid fa-jack-o-lantern"></i>
-			    {% endif %}
-			</span>
-		{% else %}
-			<span class="part-comment-body__stars">
-			    {% if review.stars == 5 %}
-			        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-			    {% elif review.stars == 4 %}
-			        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-			    {% elif review.stars == 3 %}
-			        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-			    {% elif review.stars == 2 %}
-			        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-			    {% elif review.stars == 1 %}
-			        <i class="fa-solid fa-star"></i>
-			    {% endif %}
-			</span>
-		{% endif %}
-
-		<p class="part-comment-body__text text">
-		    {{ review.text }}
-		</p>
-
-		<span class="part-comment-body__time">
-			{{ review.date }}
-		</span>
-	</div>
-</div>
+    <div class="part-comment__author">
+        <h3 class="font-comfortaa-500">{{ review.name }}</h3>
+        <span class="part-comment__stars" role="img" aria-label="Оценка {{ review.stars }} из 5">
+            {% for _ in range(review.stars) %}
+                <i class="fa-solid {{ 'fa-jack-o-lantern' if IS_HALLOWEEN else 'fa-star' }}" aria-hidden="true"></i>
+            {% endfor %}
+        </span>
+    </div>
+    {% if show_product_link and review.shaurma and review.shaurma.slug %}
+        <a class="part-comment__product" href="{{ url('product', slug=review.shaurma.slug) }}">
+            {{ review.shaurma.name }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    {% endif %}
+    <p class="part-comment__text">{{ review.text }}</p>
+    <time datetime="{{ review.date.isoformat() }}">{{ review.date.strftime('%d.%m.%Y в %H:%M') }}</time>
+</article>

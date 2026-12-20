@@ -1,105 +1,85 @@
 {% extends 'main/base.jinja' %}
 
-
-{% block title %}Наша продукция{% endblock %}
-
+{% block title %}{{ product.name }} | Каталог{% endblock %}
 
 {% block links %}
-    <link rel="stylesheet" href="{{ static( 'main/css/src/product.css'    ) }}">
-	<link rel="stylesheet" href="{{ static( "main/css/src/slider.css"     ) }}">
-	<link rel="stylesheet" href="{{ static( 'main/css/_parts/comment.css' ) }}">
+    <link rel="stylesheet" href="{{ static('main/css/lib/content_cards.css') }}">
+    <link rel="stylesheet" href="{{ static('main/css/src/catalog.css') }}">
+    <link rel="stylesheet" href="{{ static('main/css/_parts/comment.css') }}">
+    <link rel="stylesheet" href="{{ static('main/css/src/product.css') }}">
 {% endblock %}
 
-
 {% block main %}
-    <h2 class="h1 font-comfortaa-400 text-center">{{ product.name }}</h2>
+    <a class="card-back" href="{{ url('catalog') }}{% if product.category_id %}#category-{{ product.category_id }}{% endif %}">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> В каталог
+    </a>
+    <article class="product">
+        <div class="product-gallery">
+            {% if product.picture %}
+                <div class="product-viewer">
+                    <div class="product-track">
+                        <img class="product-photo" src="{{ product.picture.url }}" alt="{{ product.name }}" draggable="false">
+                        {% for photo in photos %}
+                            <img class="product-photo" src="{{ photo.thumbnail_md.url }}" alt="{{ photo.caption or product.name }}" draggable="false">
+                        {% endfor %}
+                    </div>
+                </div>
+                {% if photos %}
+                    <div class="product-thumbs" role="group" aria-label="Фотографии блюда">
+                        <button type="button" aria-pressed="true" aria-label="Основное фото">
+                            <img src="{{ product.picture.url }}" alt="{{ product.name }}">
+                        </button>
+                        {% for photo in photos %}
+                            <button type="button" aria-pressed="false" aria-label="Фото {{ loop.index + 1 }}">
+                                <img src="{{ photo.thumbnail_md.url }}" alt="{{ photo.caption or product.name }}">
+                            </button>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endif %}
+        </div>
+        <div class="product-info">
+            <h1 class="font-comfortaa-500">{{ product.name }}</h1>
+            {% if product.short_text %}<p>{{ product.short_text }}</p>{% endif %}
+            <div class="product-order">
+                <strong>{{ product.price }} ₽</strong>
+                <span>{{ product.weight }} г</span>
+                {% with food = product %}
+                    {% include 'main/_parts/cart_controls.jinja' %}
+                {% endwith %}
+            </div>
+            <h2 class="font-comfortaa-500">Состав</h2>
+            <p>{{ product.compound }}</p>
+            {% if product.calories or product.proteins or product.fats or product.carbohydrates %}
+                <dl class="nutrition">
+                    {% for label, amount, unit in [('Калории', product.calories, 'ккал'), ('Белки', product.proteins, 'г'),
+                                                    ('Жиры', product.fats, 'г'), ('Углеводы', product.carbohydrates, 'г')] %}
+                        <div>
+                            <dt>{{ label }}</dt>
+                            <dd>{{ ('%g'|format(amount))|replace('.', ',') }} {{ unit }}</dd>
+                        </div>
+                    {% endfor %}
+                </dl>
+            {% endif %}
+        </div>
+    </article>
+    {% if product.description %}
+        <section class="product-description">
+            <h2 class="offers__title font-comfortaa-500">Описание</h2>
+            <p>{{ product.description|linebreaksbr }}</p>
+        </section>
+    {% endif %}
+    {% if reviews %}
+        <section class="product-reviews">
+            <h2 class="offers__title font-comfortaa-500">Отзывы ({{ reviews|length }})</h2>
+            {% for review in reviews %}
+                {% include 'main/_parts/comment.jinja' %}
+            {% endfor %}
+        </section>
+    {% endif %}
 
-    <div class="block-product grad-sand-orange">
-
-	    <div class="block block-columns font-comfortaa-400 block-columns-2">
-		    <div class="block block-columns-item">
-			    <img class="block-product_image" src="{{ product.thumbnail_md.url }}" alt="{{ product.name }}">
-
-			    <p class="text-big text-left">{{ product.weight }}г / {{product.calories}}ккал</p>
-
-                <p class="text-big text-left">БЖУ: {{ product.proteins }} / {{ product.fats }} / {{ product.carbohydrates }}</p>
-
-                {% set product_qty = cart_quantities.get(product.id, 0) %}
-			    <a class="btn font-comfortaa-500"
-                   href="{{ url( 'cart_add', product.id ) }}"
-                   data-cart-action="add"
-                   data-cart-item="{{ product.id }}">
-                    {{ product.price }}₽ <i class='fa fa-shopping-basket'></i>
-                    <span class="btn-cart-counter"
-                          data-cart-inline-qty
-                          data-cart-item="{{ product.id }}"
-                          {% if not product_qty %}style="display: none;"{% endif %}>
-                        {{ product_qty }}
-                    </span>
-                </a>
-		    </div>
-
-		    <div class="block block-columns-item">
-			    <h2>Состав</h2>
-
-				<p class="text text-left">
-	                {{ product.compound }}
-	            </p>
-
-			    <h2>Описание</h2>
-
-			    <p class="text text-left">
-	                {{ product.description|linebreaksbr }}
-	            </p>
-		    </div>
-	    </div>
-
-        {% if photos %}
-	        <div class="block-slider">
-		        <div class="slider">
-			        {% for photo in photos %}
-				        <div class="slider__slide">
-							<img class="slider__image" src="{{ photo.thumbnail_md.url }}" alt="{{ photo.caption }}">
-				        </div>
-					{% endfor %}
-		        </div>
-
-				<div class="slider-nav">
-					{% for photo in photos %}
-						<div class="slider-nav__dot"></div>
-					{% endfor %}
-		        </div>
-	        </div>
-
-	        <link rel="stylesheet" href="{{ static( "main/assets/tiny-slider/css/tiny-slider.css" ) }}">
-		    <script src="{{ static( "main/assets/tiny-slider/js/tiny-slider.js" ) }}"></script>
-
-		    <script>
-		        var slider = tns({
-		            container: '.slider',
-
-		            controls: false,
-		            navPosition: 'bottom',
-		            navContainer: '.slider-nav',
-		            navAsThumbnails: true,
-
-		            items: 1,
-		            gutter: 20,
-		            responsive: { 601: { items: 2 } },
-
-		            autoplay: false,
-		            autoplayTimeout: 3500,
-
-		            arrowKeys: true,
-		            mouseDrag: true
-		        });
-		    </script>
-        {% endif %}
-
-        {% for review in reviews %}
-            {% include 'main/_parts/comment.jinja' %}
-        {% endfor %}
-    </div>
-
-    <script src="{{ static( 'main/js/src/cart.js' ) }}"></script>
+    <script src="{{ static('main/js/src/cart.js') }}?v=3"></script>
+    {% if product.picture and photos %}
+        <script src="{{ static('main/js/src/product_gallery.js') }}"></script>
+    {% endif %}
 {% endblock %}

@@ -1,43 +1,15 @@
-<ul class="nav">
-    <li class="nav__item">
-        <a href="{{ url( 'catalog' ) }}" class="nav-item__btn">
-            <i class="fa-solid fa-warehouse"></i>
-            Каталог
-        </a>
-    </li>
-
-    <li class="nav__item">
-        <a href="{{ url( 'stocks' ) }}" class="nav-item__btn">
-            <i class="fa-solid fa-percent"></i>
-            Акции
-        </a>
-    </li>
-
-    <li class="nav__item">
-        <a href="{{ url( 'about' ) }}" class="nav-item__btn">
-            <i class="fa-solid fa-history"></i>
-            О нас
-        </a>
-    </li>
-
-    <li class="nav__item">
-        <a href="{{ url( 'docs' ) }}" class="nav-item__btn">
-            <i class="fa-solid fa-page"></i>
-            Документы
-        </a>
-    </li>
-
-    <li class="nav__item">
-        <a href="{{ url( 'feedback' ) }}" class="nav-item__btn">
-            <i class="fa-solid fa-comment"></i>
-            Отзывы
-        </a>
-    </li>
-
-    <li class="nav__item">
-        <a href="{{ url( 'locations' ) }}" class="nav-item__btn">
-            <i class="fa-solid fa-location-dot"></i>
-            Адрес
-        </a>
-    </li>
-</ul>
+<nav class="footer__nav" aria-label="Меню и заказы">
+    <h2 class="font-comfortaa-600">Меню</h2>
+    <a href="{{ url('catalog') }}">Каталог</a>
+    <a href="{{ url('search') }}">Поиск</a>
+    <a href="{{ url('stocks') }}">Акции</a>
+    <a href="{{ url('cart') }}">Корзина</a>
+</nav>
+<nav class="footer__nav" aria-label="О компании">
+    <h2 class="font-comfortaa-600">Компания</h2>
+    <a href="{{ url('about') }}">О нас</a>
+    <a href="{{ url('news') }}">Новости</a>
+    <a href="{{ url('feedback') }}">Отзывы</a>
+    <a href="{{ url('locations') }}">Адреса</a>
+    <a href="{{ url('docs') }}">Документы</a>
+</nav>

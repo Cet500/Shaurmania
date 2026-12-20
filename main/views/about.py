@@ -11,7 +11,7 @@ def about( request ):
 
 
 def feedback(request):
-	reviews = Review.objects.all()
+	reviews = Review.objects.select_related('shaurma').order_by('name', 'pk')
 	paginator = Paginator( reviews, 50 )
 
 	page_number = request.GET.get( 'page' )

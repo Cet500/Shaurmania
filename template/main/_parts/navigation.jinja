@@ -1,51 +1,33 @@
-<ul class="nav">
-    <li class="nav__item">
-        <a href="{{ url( 'catalog' ) }}" class="nav-item__btn">
-            <i class="fa-solid fa-warehouse"></i>
-            Каталог
-        </a>
-    </li>
+{% set primary = [('catalog', 'utensils', 'Каталог'), ('search', 'magnifying-glass', 'Поиск'),
+                  ('stocks', 'percent', 'Акции'), ('locations', 'location-dot', 'Адреса')] %}
+{% set secondary = [('feedback', 'comment', 'Отзывы'), ('news', 'newspaper', 'Новости'),
+                    ('about', 'circle-info', 'О нас'), ('docs', 'file-lines', 'Документы')] %}
 
-    <li class="nav__item">
-        <a href="{{ url( 'search' ) }}" class="nav-item__btn">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            Поиск
+{% macro links(items) %}
+    {% for route, icon, label in items %}
+        <a href="{{ url(route) }}" {% if request.path == url(route) %}aria-current="page"{% endif %}>
+            <i class="fa-solid fa-{{ icon }}" aria-hidden="true"></i>{{ label }}
         </a>
-    </li>
+    {% endfor %}
+{% endmacro %}
 
-    <li class="nav__item">
-        <a href="{{ url( 'stocks' ) }}" class="nav-item__btn">
-            <i class="fa-solid fa-percent"></i>
-            Акции
-        </a>
-    </li>
-
-    <li class="nav__item">
-        <a href="{{ url( 'feedback' ) }}" class="nav-item__btn">
-            <i class="fa-solid fa-comment"></i>
-            Отзывы
-        </a>
-    </li>
-
-	<li class="nav__item">
-        <a href="{{ url( 'news' ) }}" class="nav-item__btn">
-            <i class="fa-solid fa-newspaper"></i>
-            Новости
-        </a>
-    </li>
-
-    <li class="nav__item">
-        <a href="{{ url( 'locations' ) }}" class="nav-item__btn">
-            <i class="fa-solid fa-location-dot"></i>
-            Адрес
-        </a>
-    </li>
-
-    <li class="nav__item">
-        <a href="{{ url( 'cart' ) }}" class="nav-item__btn nav-item__btn-cart">
-            <i class="fa-solid fa-basket-shopping"></i>
-            Корзина
-            <span data-cart-count {% if not cart_count %}style="display: none;"{% endif %}>{{ cart_count }}</span>
-        </a>
-    </li>
-</ul>
+<nav class="header-nav" aria-label="Основная навигация">
+    <div class="header-primary">{{ links(primary) }}</div>
+    <details class="header-menu" name="header-panels">
+        <summary>
+            <span class="header-wide">Ещё</span>
+            <i class="fa-solid fa-bars header-compact" aria-hidden="true"></i>
+            <span class="header-compact">Меню</span>
+            <i class="fa-solid fa-chevron-down header-wide" aria-hidden="true"></i>
+        </summary>
+        <div class="header-panel">
+            <div class="header-shortcuts">{{ links(primary) }}</div>
+            <div class="header-secondary">{{ links(secondary) }}</div>
+        </div>
+    </details>
+</nav>
+<a href="{{ url('cart') }}" class="header-cart" {% if request.path == url('cart') %}aria-current="page"{% endif %}>
+    <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+    <span class="header-label">Корзина</span>
+    <span data-cart-count aria-live="polite" {% if not cart_count %}style="display: none;"{% endif %}>{{ cart_count }}</span>
+</a>

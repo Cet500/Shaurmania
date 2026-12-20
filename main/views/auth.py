@@ -11,7 +11,6 @@ def reg(request):
 			login_django(request, user)
 			return redirect('index')
 		else:
-			print('залупень')
 			return render( request, 'main/registration.jinja', { 'form': form } )
 	else:
 		form = SignUpForm()

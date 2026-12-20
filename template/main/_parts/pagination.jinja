@@ -1,10 +1,11 @@
+{% if page_obj.has_other_pages() %}
 <div class="pagination">
     {% if page_obj.has_previous() %}
         <a class="pagination__btn" href="?page=1">
             <i class="fa-solid fa-backward"></i>
         </a>
 
-        <a class="pagination__btn" href="?page={{ page_obj.previous_page_number }}">
+        <a class="pagination__btn" href="?page={{ page_obj.previous_page_number() }}">
             <i class="fa-solid fa-arrow-left"></i>
         </a>
     {% else %}
@@ -26,7 +27,7 @@
     {% endfor %}
 
     {% if page_obj.has_next() %}
-        <a class="pagination__btn" href="?page={{ page_obj.next_page_number }}">
+        <a class="pagination__btn" href="?page={{ page_obj.next_page_number() }}">
             <i class="fa-solid fa-arrow-right"></i>
         </a>
 
@@ -43,3 +44,4 @@
         </button>
     {% endif %}
 </div>
+{% endif %}

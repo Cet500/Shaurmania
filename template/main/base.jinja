@@ -15,13 +15,13 @@
 	{% compress css %}
 	    <link rel="stylesheet" href="{{ static( 'main/css/lib/colors.css'                         ) }}">
 	    <link rel="stylesheet" href="{{ static( 'main/css/src/global.css'                         ) }}">
-	    <link rel="stylesheet" href="{{ static( 'main/css/src/catalog.css'                        ) }}">
 	    <link rel="stylesheet" href="{{ static( 'main/css/lib/buttons.css'                        ) }}">
 	    <link rel="stylesheet" href="{{ static( 'main/css/lib/blocks.css'                         ) }}">
 	    <link rel="stylesheet" href="{{ static( 'main/css/lib/text.css'                           ) }}">
 	    <link rel="stylesheet" href="{{ static( 'main/css/lib/forms.css'                          ) }}">
 	    <link rel="stylesheet" href="{{ static( 'main/assets/fontawesome/css/fontawesome.min.css' ) }}">
 	    <link rel="stylesheet" href="{{ static( 'main/assets/fontawesome/css/solid.min.css'       ) }}">
+	    <link rel="stylesheet" href="{{ static( 'main/css/src/header.css' ) }}">
 	{% endcompress %}
 
 	{% if IS_HALLOWEEN %}
@@ -37,7 +37,7 @@
 	{% endcompress %}
 </head>
 
-<body class="body">
+<body class="body" id="top">
     <header class="header">
         <div class="header__inner">
 	        {% if IS_HALLOWEEN %}
@@ -57,16 +57,15 @@
 	            </a>
 	        {% endif %}
 
-            <button type="button" class="header-toggle nav-item__btn"
-                    aria-controls="header-navigation" aria-expanded="false" hidden>
-                <i class="fa-solid fa-bars" aria-hidden="true"></i> Меню
-            </button>
-            <nav id="header-navigation" class="header-nav" aria-label="Основная навигация">
-                {% include 'main/_parts/navigation.jinja' %}
-            </nav>
-
+            {% include 'main/_parts/navigation.jinja' %}
             {% include 'main/_parts/user_menu.jinja' %}
         </div>
+        <dialog class="header-sheet" aria-labelledby="sheet-title">
+            <h2 class="font-comfortaa-500" id="sheet-title"></h2>
+            <form method="dialog">
+                <button type="submit">Закрыть <i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            </form>
+        </dialog>
     </header>
     
     <main class="main">
@@ -77,57 +76,84 @@
 
     <footer class="footer">
         <div class="footer__inner">
-            <div class="footer_row">
-                <div>
-                    {% if IS_HALLOWEEN %}
-				        <a class="logo" href="{{ url( 'index' ) }}">
-			                <img src="{{ static( 'main/img/events/halloween/logo.png' ) }}" alt="">
-			                <h1>ТыкваМания</h1>
-			            </a>
-
-	                    <p>Страшная шаурма с доставкой.</p>
-                    {% elif IS_NEW_YEAR %}
-				        <a class="logo" href="{{ url( 'index' ) }}">
-			                <img src="{{ static( 'main/img/logo/minimal.png' ) }}" alt="">
-			                <h1>СнегоМания</h1>
-			            </a>
-
-	                    <p>Рождественская шаурма с доставкой.</p>
-			        {% else %}
-			            <a class="logo" href="{{ url( 'index' ) }}">
-			                <img src="{{ static( 'main/img/logo/minimal.png' ) }}" alt="">
-			                <h1>ШаурМания</h1>
-			            </a>
-
-	                    <p>Вкусная шаурма с доставкой.</p>
-			        {% endif %}
+            <div class="footer__columns">
+                <div class="footer__brand">
+                    <a class="logo" href="{{ url('index') }}">
+                        <img src="{{ static('main/img/events/halloween/logo.png' if IS_HALLOWEEN else 'main/img/logo/minimal.png') }}" alt="">
+                        <span>{{ 'ТыкваМания' if IS_HALLOWEEN else 'СнегоМания' if IS_NEW_YEAR else 'ШаурМания' }}</span>
+                    </a>
+                    <p class="font-comfortaa-500">Шаурма для всех и всегда</p>
+                    <p>Работаем с 2020 года</p>
                 </div>
 
                 {% include 'main/_parts/navigation_footer.jinja' %}
+
+                <div class="footer__contacts">
+                    <h2 class="font-comfortaa-600">Контакты</h2>
+                    <address>
+                        <a href="tel:+78000000000"><i class="fa-solid fa-phone" aria-hidden="true"></i>8 800 000-00-00</a>
+                        <a href="mailto:info@shaurmania.ru"><i class="fa-solid fa-envelope" aria-hidden="true"></i>info@shaurmania.ru</a>
+                        <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Луна, кратер Шаурмечный, 29</p>
+                    </address>
+                </div>
             </div>
 
             <div class="footer__bottom">
-                <p>Работаем с <b>2020</b> года</p>
-                <p>Телефон: <b>88000000000</b></p>
-                <p>Email: <b>info@shaurmania.ru</b></p>
-                <p>Офис: <b>Луна, кратер Шаурмечный, 29</b></p>
+                <span>© ШаурМания</span>
+                <a href="{{ url('privacy_policy') }}">Политика конфиденциальности</a>
+                <a href="{{ url('user_agreement') }}">Пользовательское соглашение</a>
+                <a class="footer__top" href="#top">Наверх <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>
     <script>
-        const headerToggle = document.querySelector('.header-toggle');
-        headerToggle.addEventListener('click', () => {
-            const isOpen = headerToggle.getAttribute('aria-expanded') === 'true';
-            headerToggle.setAttribute('aria-expanded', String(!isOpen));
-        });
-        headerToggle.closest('header').addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && headerToggle.offsetWidth &&
-                headerToggle.getAttribute('aria-expanded') === 'true') {
-                headerToggle.setAttribute('aria-expanded', 'false');
-                headerToggle.focus();
+        (() => {
+            const header = document.querySelector('.header');
+            const sheet = header.querySelector('.header-sheet');
+            const phone = window.matchMedia('(max-width: 700px)');
+            let owner;
+            header.querySelectorAll('summary').forEach(trigger => {
+                trigger.addEventListener('click', event => {
+                    if (!phone.matches) return;
+                    event.preventDefault();
+                    owner = trigger.parentElement;
+                    const isMenu = owner.classList.contains('header-menu');
+                    sheet.querySelector('h2').textContent = isMenu ? 'Меню' : 'Аккаунт';
+                    sheet.insertBefore(owner.querySelector('.header-panel'), sheet.querySelector('form'));
+                    sheet.showModal();
+                });
+            });
+            sheet.addEventListener('close', () => {
+                owner.append(sheet.querySelector('.header-panel'));
+            });
+            sheet.addEventListener('click', event => {
+                if (event.target === sheet && event.clientY < sheet.getBoundingClientRect().top) sheet.close();
+            });
+            function resetPanels() {
+                sheet.close();
+                header.querySelectorAll('details[open]').forEach(panel => panel.open = false);
             }
-        });
-        headerToggle.hidden = false;
+            phone.addEventListener('change', resetPanels);
+            window.addEventListener('pageshow', event => {
+                if (event.persisted) resetPanels();
+            });
+            function closeOutside(event) {
+                for (const panel of header.querySelectorAll('details[open]')) {
+                    if (!panel.contains(event.target)) panel.open = false;
+                }
+            }
+            document.addEventListener('click', closeOutside);
+            document.addEventListener('focusin', closeOutside);
+            header.addEventListener('keydown', event => {
+                if (event.key !== 'Escape') return;
+                const panel = header.querySelector('details[open]');
+                if (panel) {
+                    panel.open = false;
+                    panel.querySelector('summary').focus();
+                }
+            });
+            window.matchMedia('(max-width: 979px)').addEventListener('change', resetPanels);
+        })();
     </script>
 </body>
 </html>

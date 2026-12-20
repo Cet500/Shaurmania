@@ -1,125 +1,95 @@
-{% extends "main/base.jinja" %}
+{% extends 'main/base.jinja' %}
 
-
-{% block title%}Профиль{% endblock %}
-
+{% block title %}{{ 'Личный кабинет' if is_owner else 'Профиль' }}{% endblock %}
 
 {% block links %}
-    <link rel="stylesheet" href="{{ static( 'main/css/src/user.css' ) }}">
+    <link rel="stylesheet" href="{{ static('main/css/src/user.css') }}">
 {% endblock %}
 
-
 {% block main %}
-	{% if is_owner %}
-		<div class="wrapper">
-		    <div class="user__pic">
-		        {% if profile_user.avatar %}
-		        	<img class="user__pic-img" src="{{ profile_user.avatar_256x.url }}" alt="">
-		        {% else %}
-		        	<img class="user__pic-img" src="{{ static( 'main/img/avatar/avatar_015.png' ) }}" alt="">
-		        {% endif %}
-
-		        <p class="font-comfortaa-400 user__pic-text">
-		        	{{ profile_user.username }}
-		        	{% if profile_user.is_staff %}
-		        		<i style="color: orangered;" class="fa fa-star"></i>
-		        	{% endif %}
-		        </p>
-
-		        <p class="font-comfortaa-400">{{ profile_user.phone }}</p>
-		        <p class="font-comfortaa-400">{{ profile_user.email }}</p>
-		        <p class="font-comfortaa-400">На сайте уже {{ profile_user.register_at|timesince }}</p>
-
-		        <div class="user__pic-interactives">
-		            <ul>
-		                <li class="order-history user__pic-interactives-btns">
-			                <i class="fa fa-history"></i>
-			                <a href="#order-history">История заказов</a>
-		                </li>
-		            </ul>
-	                <a class="btn" href="{{ url( 'logout' ) }}">
-	                    <i class="fa-solid fa-sign-out"></i>
-	                    Выход
-	                </a>
-		        </div>
-		    </div>
-		    <div class="user__stats">
-		    	<p class="user__stats-order-p">Добро пожаловать в ваш профиль!</p>
-		    	<a class="btn user__stats-order-btn" href="{{ url('catalog') }}">Перейти в каталог</a>
-		    	<div class="user__stats-achievements">
-		    		<span><i class="fa fa-award"></i></span>
-		    		<span><i class="fa fa-heart"></i></span>
-		    		<span><i class="fa fa-crown"></i></span>
-		    	</div>
-
-                <div id="order-history" class="order-history-list">
-                    <h3>История заказов</h3>
-                    {% if order_history %}
-                        {% for order in order_history %}
-                            <details class="order-history-card">
-                                <summary class="order-history-summary">
-                                    <span><b>Заказ:</b> {{ order.order_code }}</span>
-                                    <span><b>Итог:</b> {{ order.total }}₽</span>
-                                </summary>
-
-                                <div class="order-history-body">
-                                    <p><b>Дата:</b> {{ order.date }}</p>
-                                    <p><b>Сумма:</b> {{ order.subtotal }}₽</p>
-                                    <p><b>Скидка:</b> -{{ order.discount }}₽</p>
-                                    {% if order.promocode %}
-                                        <p><b>Промокод:</b> {{ order.promocode }}</p>
-                                    {% endif %}
-
-                                    <ul>
-                                        {% for item in order.order_lines %}
-                                            <li>{{ item.shaurma.name }} — {{ item.quantity }} шт. × {{ item.unit_price }}₽ = {{ item.line_total }}₽</li>
-                                        {% endfor %}
-                                    </ul>
-                                </div>
-                            </details>
-                        {% endfor %}
-                    {% else %}
-                        <p>Пока нет заказов.</p>
+    <div class="profile{% if not is_owner %} profile--public{% endif %}">
+        <section class="profile-hero">
+            {% if avatar and avatar.avatar %}
+                <img class="profile-avatar" src="{{ avatar.avatar_256x.url }}" alt="">
+            {% else %}
+                <img class="profile-avatar" src="{{ static('main/img/avatar/avatar_015.png') }}" alt="">
+            {% endif %}
+            <div class="profile-identity">
+                <p>{{ 'Личный кабинет' if is_owner else 'Публичный профиль' }}</p>
+                <h1 class="font-comfortaa-500">
+                    {{ profile_user.username }}
+                    {% if profile_user.is_staff %}
+                        <i class="fa-solid fa-star" role="img" aria-label="Сотрудник"></i>
                     {% endif %}
-                </div>
-		    </div>
-		</div>
-	{% else %}
-		<div class="wrapper">
-		    <div class="user__pic">
-		        {% if profile_user.avatar %}
-		        	<img class="user__pic-img" src="{{ profile_user.avatar_256x.url }}" alt="">
-		        {% else %}
-		        	<img class="user__pic-img" src="{{ static( 'main/img/avatar/avatar_015.png' ) }}" alt="">
-		        {% endif %}
-		        <p class="font-comfortaa-400 user__pic-text">
-		        	{{ profile_user.username }}
-		        	{% if profile_user.is_staff %}
-		        		<i style="color: orangered;" class="fa fa-star"></i>
-		        	{% endif %}
-		        </p>
-		        <p class="font-comfortaa-400">На сайте уже {{ profile_user.register_at|timesince }}</p>
+                </h1>
+                <p>На сайте с {{ profile_user.register_at.strftime('%d.%m.%Y') }}</p>
+            </div>
+            <a class="btn profile-catalog" href="{{ url('catalog') }}">
+                Перейти в каталог <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </section>
 
-		        <div class="user__pic-interactives">
-		            <ul>
-		                <li class="order-history user__pic-interactives-btns">
-			                <i class="fa fa-history"></i><a href="">История заказов</a>
-		                </li>
-		                <li class="report-btn user__pic-interactives-btns">
-			                <i class="fa fa-exclamation-triangle"></i><a href="">Жалоба на профиль</a>
-		                </li>
-		            </ul>
-		        </div>
-		    </div>
-		    <div class="user__stats">
-		    	<p class="user__stats-order-p">Это публичный профиль пользователя.</p>
-		    	<a class="btn user__stats-order-btn" href="{{ url('catalog') }}">Смотреть каталог</a>
-		    	<div class="user__stats-achievements">
-		    		<span><i class="fa fa-award"></i></span>
-		    		<span><i class="fa fa-heart"></i></span>
-		    		<span><i class="fa fa-crown"></i></span>
-		    	</div>
-		    </div>
-		</div>
-	{% endif %}
+        {% if is_owner %}
+            <div class="profile-columns">
+                <section class="profile-panel">
+                    <h2 class="font-comfortaa-500">Мои данные</h2>
+                    <dl class="profile-data">
+                        {% for icon, label, value in [('user', 'Имя', profile_user.name),
+                                                     ('envelope', 'Электронная почта', profile_user.email),
+                                                     ('phone', 'Телефон', profile_user.phone)] %}
+                            <div>
+                                <dt><i class="fa-solid fa-{{ icon }}" aria-hidden="true"></i>{{ label }}</dt>
+                                <dd>{{ value or ('Не указан' if icon == 'phone' else 'Не указано') }}</dd>
+                            </div>
+                        {% endfor %}
+                    </dl>
+                    <a class="profile-logout" href="{{ url('logout') }}">
+                        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Выйти из аккаунта
+                    </a>
+                </section>
+
+                <section id="order-history" class="profile-panel">
+                    <h2 class="font-comfortaa-500">История заказов <span>{{ order_history|length }}</span></h2>
+                    {% for order in order_history %}
+                        <details class="order-card">
+                            <summary>
+                                <span>
+                                    <b>Заказ № {{ order.order_code }}</b>
+                                    <time datetime="{{ order.date.isoformat() }}">{{ order.date.strftime('%d.%m.%Y в %H:%M') }}</time>
+                                </span>
+                                <strong>{{ order.total }} ₽</strong>
+                                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                            </summary>
+                            <div class="order-body">
+                                <ul>
+                                    {% for item in order.order_lines %}
+                                        <li>
+                                            <span>{{ item.shaurma.name }}<small>{{ item.quantity }} шт. × {{ item.unit_price }} ₽</small></span>
+                                            <strong>{{ item.line_total }} ₽</strong>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                                <dl>
+                                    <div><dt>Сумма заказа</dt><dd>{{ order.subtotal }} ₽</dd></div>
+                                    {% if order.promocode %}
+                                        <div><dt>Промокод</dt><dd>{{ order.promocode }}</dd></div>
+                                    {% endif %}
+                                    {% if order.discount %}
+                                        <div><dt>Скидка</dt><dd>−{{ order.discount }} ₽</dd></div>
+                                    {% endif %}
+                                    <div><dt>Итого</dt><dd>{{ order.total }} ₽</dd></div>
+                                </dl>
+                            </div>
+                        </details>
+                    {% else %}
+                        <div class="profile-empty">
+                            <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
+                            <h3 class="font-comfortaa-500">Пока нет заказов</h3>
+                            <p>После оформления заказа здесь появятся его состав и сумма.</p>
+                        </div>
+                    {% endfor %}
+                </section>
+            </div>
+        {% endif %}
+    </div>
 {% endblock %}

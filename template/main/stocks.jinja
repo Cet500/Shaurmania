@@ -1,31 +1,23 @@
 {% extends 'main/base.jinja' %}
 
-
 {% block title %}Акции{% endblock %}
 
-
 {% block links %}
-    <link rel="stylesheet" href="{{ static( 'main/css/src/sales.css' ) }}">
+    <link rel="stylesheet" href="{{ static('main/css/lib/content_cards.css') }}">
 {% endblock %}
 
-
 {% block main %}
-    <h2 class="h1 text-center font-comfortaa-500">Акции</h2>
-
-    {% for stock in stocks %}
-        <div class="block block-trade">
-            <h3 class="text-big">{{ stock.name }}</h3>
-	        <p class="text">{{ stock.short_text }}</p>
-
-            <span class="block-trade__tag">Скидка {{ stock.discount }}%</span>
-
-	        {% if stock.date_start == stock.date_end %}
-	            <span class="block-trade__tag">Только {{ stock.date_end }}</span>
-	        {% else %}
-		        <span class="block-trade__tag">{{ stock.date_start }} - {{ stock.date_end }}</span>
-	        {% endif %}
-
-            <a class="block-trade__tag block-trade__link" href="{{ url( 'stock', slug=stock.slug ) }}">Подробнее</a>
-        </div>
+    <h1 class="h1 text-center font-comfortaa-500">Акции</h1>
+    {% for title, offers in groups %}
+        <section class="offers">
+            <h2 class="offers__title font-comfortaa-500">{{ title }}</h2>
+            <div class="cards-grid">
+                {% for stock in offers %}
+                    {% include 'main/_parts/stock_card.jinja' %}
+                {% endfor %}
+            </div>
+        </section>
+    {% else %}
+        <p class="offers text-center">Акций пока нет. <a href="{{ url('catalog') }}">Перейти в каталог</a></p>
     {% endfor %}
 {% endblock %}

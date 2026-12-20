@@ -1,45 +1,32 @@
 {% extends 'main/base.jinja' %}
-
-
-{% block title %}Локации{% endblock %}
-
-
+{% block title %}{{ location_detail.name }} | Адреса{% endblock %}
 {% block links %}
-    <link rel="stylesheet" href="{{ static( 'main/css/src/location_detailed.css' ) }}">
-
+    <link rel="stylesheet" href="{{ static('main/css/lib/content_cards.css') }}">
 {% endblock %}
-
-    <div class="part-location_detail">
-
-	<img class="part-location_detail__image"
-	     src="{{ location_detail.picture.url }}"
-	     alt="Изображение локации {{ location_detail.name }}">
-
-	<div class="part-location__data">
-
 {% block main %}
-	
-	<div class="block-location font-comfortaa-400">
-		<div class="block-location__text">
-			<h2 class="block-location__title">
-				{{location_detail.name}}
-			</h2>
-			<p class="block-location__description">
-				{{location_detail.description}}
-			</p>
-
-			<ul class="block-location__info">
-				<li><b>Планета</b>: {{location_detail.planet}}</li>
-				<li><b>Страна</b>: {{location_detail.country}}</li>
-				<li><b>Город</b>: {{location_detail.city}}</li>
-				<li><b>Адрес</b>: {{location_detail.address}}</li>
-				<li><b>Контакты</b>: {{location_detail.contacts}}</li>
-			</ul>
-		</div>
-
-		<img class="block-location__image"
-			 src="{{location_detail.picture.url}}"
-			 alt="{{location_detail.name}}">
-    </div>
-
+    {% set location = location_detail %}
+    <a class="card-back" href="{{ url('locations') }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Все адреса</a>
+    <article class="card-detail">
+        <div>
+            {% if location.picture %}
+                <img class="card-detail__image" src="{{ location.picture.url }}" alt="{{ location.name }}">
+            {% endif %}
+            <div class="card-detail__terms">
+                <strong>Часы работы</strong>
+                {% include 'main/_parts/location_hours.jinja' %}
+            </div>
+        </div>
+        <div class="card-detail__copy">
+            <h1 class="font-comfortaa-500">{{ location.name }}</h1>
+            <p>{{ location.description }}</p>
+            <dl class="location-info">
+                {% for label, value in [('Адрес', location.address), ('Город', location.city),
+                                        ('Страна', location.country), ('Планета', location.planet),
+                                        ('Контакты', location.contacts)] %}
+                    {% if value %}<dt>{{ label }}</dt><dd>{{ value }}</dd>{% endif %}
+                {% endfor %}
+            </dl>
+            <a class="btn card__link" href="{{ url('catalog') }}">Перейти в каталог</a>
+        </div>
+    </article>
 {% endblock %}

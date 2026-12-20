@@ -1,29 +1,19 @@
-<div class="part-news">
-	{% if news.picture %}
-		<img class="part-news__image"
-		     src="{{ news.thumbnail_sm.url }}" alt="{{ news.title }}">
-	{% else %}
-		<img class="part-news__image"
-		     src="{{ static( 'main/img/news/default.png' ) }}" alt="Новости ШаурМании">
-	{% endif %}
-
-	<div class="part-news__data">
-		<div class="part-news-data__description">
-			<h2 class="text-big font-comfortaa-600">{{ news.title }}</h2>
-
-			<p class="text">{{ news.short_text }}</p>
-
-			<div class="part-news__tags text-sm">
-				{% for tag in news.tags.all() %}
-					<a href="{{ url( 'news_by_tag', tag_slug = tag.slug ) }}"
-					   class="tag">{{ tag.name }}</a>
-				{% endfor %}
-			</div>
-		</div>
-
-		<a class="text btn-full"
-		   href="{{ url( 'news_detail', slug = news.slug ) }}">
-			Подробнее
-		</a>
-	</div>
-</div>
+<article class="content-card">
+    <div class="card__art">
+        <img src="{{ news.thumbnail_sm.url if news.picture else static('main/img/news/default.png') }}"
+             alt="" loading="lazy">
+        {% if news.is_important %}<span class="card__discount">Важно</span>{% endif %}
+    </div>
+    <div class="card__body">
+        <h2 class="font-comfortaa-500">{{ news.title }}</h2>
+        {% if news.short_text %}<p>{{ news.short_text }}</p>{% endif %}
+        {% include 'main/_parts/news_tags.jinja' %}
+        <div class="card__bottom">
+            <time class="card-meta" datetime="{{ news.created_at.date().isoformat() }}">
+                <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>{{ news.created_at.strftime('%d.%m.%Y') }}
+            </time>
+            <a class="btn card__link" href="{{ url('news_detail', slug=news.slug) }}"
+               aria-label="Читать новость «{{ news.title }}»">Читать</a>
+        </div>
+    </div>
+</article>

@@ -1,7 +1,7 @@
-<div class="block-content grad-orange-red">
+<div class="cards-grid">
     {% for location in page_obj %}
-		{% include 'main/_parts/location.jinja' %}
+        {% include 'main/_parts/location.jinja' %}
     {% else %}
-        <h2 class="h2 text-center">Заведений нет, невероятно, но факт.</h2>
+        <p class="cards-empty">Адреса скоро появятся.</p>
     {% endfor %}
 </div>

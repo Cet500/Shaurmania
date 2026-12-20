@@ -142,20 +142,6 @@
 }
 
 
-/* ------------------- block of search ------------------ */
-
-.block-search{
-    padding: 15px 20px;
-}
-.block-search a{
-    display: block;
-    width: 100%;
-    height: 100%;
-    color: var(--clr-white);
-    font-size: 20px;
-    text-decoration: none;
-}
-
 @media screen and (max-width: 768px) {
     .block-columns-3 .block-columns-item {
         width: calc((100% - 50px) / 2);

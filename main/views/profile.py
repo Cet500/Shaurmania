@@ -30,6 +30,7 @@ def user(request, username):
 
 	return render( request, 'main/user.jinja', {
 		'profile_user': profile_user,
+		'avatar': profile_user.avatars.filter(is_primary=True).first(),
 		'is_owner': is_owner,
 		'order_history': order_history,
 	} )

@@ -1,0 +1,10 @@
+<span class="card-meta">
+    <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+    <span>
+        {% if stock.date_start == stock.date_end %}
+            Только {{ stock.date_end.strftime('%d.%m.%Y') }}
+        {% else %}
+            {{ stock.date_start.strftime('%d.%m' if stock.date_start.year == stock.date_end.year else '%d.%m.%Y') }} – {{ stock.date_end.strftime('%d.%m.%Y') }}
+        {% endif %}
+    </span>
+</span>

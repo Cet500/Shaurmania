@@ -1,18 +1,18 @@
-<div class="part-location">
-	<img class="part-location__image"
-	     src="{{ location.picture.url }}"
-	     alt="Изображение локации {{ location.name }}">
-
-	<div class="part-location__data">
-		<div class="part-location-data__description">
-			<h2 class="text-big font-comfortaa-600">{{ location.name }}</h2>
-
-	        <p class="text">{{ location.description }}</p>
-		</div>
-
-		<a class="text btn-full"
-		   href="{{ url( 'location', slug = location.slug ) }}">
-			Подробнее
-		</a>
-	</div>
-</div>
+<article class="content-card">
+    {% if location.picture %}
+        <div class="card__art">
+            <img src="{{ location.preview.url }}" alt="" loading="lazy">
+        </div>
+    {% endif %}
+    <div class="card__body">
+        <h2 class="font-comfortaa-500">{{ location.name }}</h2>
+        <p class="card-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            {{ location.city }}, {{ location.address }}
+        </p>
+        <div class="card__bottom">
+            {% include 'main/_parts/location_hours.jinja' %}
+            <a class="btn card__link" href="{{ url('location', slug=location.slug) }}"
+               aria-label="Подробнее о заведении «{{ location.name }}»">Подробнее</a>
+        </div>
+    </div>
+</article>

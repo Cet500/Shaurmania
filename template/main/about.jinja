@@ -1,116 +1,81 @@
 {% extends 'main/base.jinja' %}
 
-
 {% block title %}О нас{% endblock %}
 
-
 {% block links %}
-    <link rel="stylesheet" href="{{ static( "main/css/src/about.css"  ) }}">
-	<link rel="stylesheet" href="{{ static( "main/css/src/slider.css" ) }}">
-    <link rel="stylesheet" href="{{ static( "main/assets/tiny-slider/css/tiny-slider.css" ) }}">
+    <link rel="stylesheet" href="{{ static('main/assets/tiny-slider/css/tiny-slider.css') }}">
+    <link rel="stylesheet" href="{{ static('main/css/src/about.css') }}">
 {% endblock %}
 
-
 {% block main %}
-    <h2 class="h1 text-center">О нас</h2>
-
-    <div class="block block-about">
-        <div class="block-about__advantages">
-            <div class="block__advantage">
-                <span>Качество</span>
-                <i class="block__advantage-icon fa fa-dog"></i>
-            </div>
-
-            <div class="block__advantage">
-                <span>Вкус</span>
-                <i class="block__advantage-icon fa fa-face-smile-tongue"></i>
-            </div>
-
-            <div class="block__advantage">
-                <span>Свежесть продуктов</span>
-                <i class="block__advantage-icon fa fa-salad" ></i>
-            </div>
-
-            <div class="block__advantage">
-                <span>Удобная оплата</span>
-                <i class="block__advantage-icon fa fa-credit-card-alt"></i>
-            </div>
-
-            <div class="block__advantage">
-                <span>Супер низкая цена</span>
-                <i class="block__advantage-icon fa fa-dollar"></i>
-            </div>
-
-            <div class="block__advantage">
-                <span>Быстрая доставка</span>
-                <i class="block__advantage-icon fa fa-truck-clock"></i>
+    <section class="about-intro">
+        <div class="about-intro__copy">
+            <h1 class="font-comfortaa-500">О нас</h1>
+            <p>Мы — «ШаурМания». Заворачиваем в лаваш всё, что любим сами, от курицы с хрустящими овощами до фалафеля и креветок. А для любителей необычного у нас есть даже пиксельная шаурма.</p>
+            <div class="about-actions">
+                <a class="btn" href="{{ url('catalog') }}">Смотреть меню</a>
+                <a class="btn" href="{{ url('locations') }}">Наши адреса</a>
             </div>
         </div>
+        <img src="{{ static('main/img/images/chef.png') }}" alt="">
+    </section>
 
-        <img class="about-chef" src="{{ static( 'main/img/images/chef.png' ) }}" alt="">
-    </div>
+    <section class="about-section">
+        <h2 class="font-comfortaa-500">Почему выбирают нас</h2>
+        <ul class="about-benefits">
+            {% for icon, title, description in [
+                ('badge-check', 'Качество', 'Для каждой шаурмы указываем состав и вес порции.'),
+                ('utensils', 'Вкус', 'В меню есть классика с курицей и необычные сочетания с ананасом.'),
+                ('leaf', 'Свежие овощи', 'Помидоры, огурцы и зелень добавляют начинке сочности.'),
+                ('credit-card', 'Учебная оплата', 'Можно оформить пробный заказ без списания денег.'),
+                ('tags', 'Выгодные цены', 'Скидки, сроки и условия собраны в разделе «Акции».'),
+                ('location-dot', 'Необычные места', 'Наши заведения есть даже на Луне и на айсберге среди пингвинов.')
+            ] %}
+                <li>
+                    <i class="fa-solid fa-{{ icon }}" aria-hidden="true"></i>
+                    <div>
+                        <h3 class="font-comfortaa-500">{{ title }}</h3>
+                        <p>{{ description }}</p>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
 
-    <div class="slider">
-        <div class="slider__slide">
-            <img class="slider__image" src="{{ static( 'main/img/images/shaurma_about_1.png' ) }}" alt="О ШаурМании">
+    <section class="about-section" aria-label="Фотогалерея">
+        <div class="about-gallery-heading">
+            <h2 class="font-comfortaa-500">Наша шаурма</h2>
+            <div class="about-controls" hidden>
+                <button type="button" aria-label="Предыдущее фото"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button type="button" aria-label="Следующее фото"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
         </div>
-        <div class="slider__slide">
-            <img class="slider__image" src="{{ static( 'main/img/images/shaurma_about_2.png' ) }}" alt="О ШаурМании">
+        <div class="about-gallery">
+            {% for caption in [
+                'Подрумяненная шаурма с помидорами', 'Шаурма в разрезе со свежими овощами',
+                'Шаурма с зеленью на деревянной доске', 'Шаурма с листьями салата',
+                'Шаурма с двумя соусами', 'Шаурма в лаваше с полосками от гриля',
+                'Шаурма на гриле', 'Шаурма с огурцами и перцем', 'Шаурма в светлом и красном лаваше'
+            ] %}
+                <div><img src="{{ static('main/img/images/shaurma_about_' ~ loop.index ~ '.png') }}"
+                          alt="{{ caption }}" loading="lazy"></div>
+            {% endfor %}
         </div>
-        <div class="slider__slide">
-            <img class="slider__image" src="{{ static( 'main/img/images/shaurma_about_3.png' ) }}" alt="О ШаурМании">
-        </div>
-        <div class="slider__slide">
-            <img class="slider__image" src="{{ static( 'main/img/images/shaurma_about_4.png' ) }}" alt="О ШаурМании">
-        </div>
-        <div class="slider__slide">
-            <img class="slider__image" src="{{ static( 'main/img/images/shaurma_about_5.png' ) }}" alt="О ШаурМании">
-        </div>
-        <div class="slider__slide">
-            <img class="slider__image" src="{{ static( 'main/img/images/shaurma_about_6.png' ) }}" alt="О ШаурМании">
-        </div>
-        <div class="slider__slide">
-            <img class="slider__image" src="{{ static( 'main/img/images/shaurma_about_7.png' ) }}" alt="О ШаурМании">
-        </div>
-        <div class="slider__slide">
-            <img class="slider__image" src="{{ static( 'main/img/images/shaurma_about_8.png' ) }}" alt="О ШаурМании">
-        </div>
-        <div class="slider__slide">
-            <img class="slider__image" src="{{ static( 'main/img/images/shaurma_about_9.png' ) }}" alt="О ШаурМании">
-        </div>
-    </div>
+    </section>
 
-    <div class="slider-nav">
-        <div class="slider-nav__dot"></div>
-        <div class="slider-nav__dot"></div>
-        <div class="slider-nav__dot"></div>
-        <div class="slider-nav__dot"></div>
-        <div class="slider-nav__dot"></div>
-        <div class="slider-nav__dot"></div>
-        <div class="slider-nav__dot"></div>
-        <div class="slider-nav__dot"></div>
-        <div class="slider-nav__dot"></div>
-    </div>
-
-    <script src="{{ static( "main/assets/tiny-slider/js/tiny-slider.js" ) }}"></script>
-
+    <script src="{{ static('main/assets/tiny-slider/js/tiny-slider.js') }}"></script>
     <script>
-        var slider = tns({
-            container: '.slider',
-
-            controls: false,
-            navPosition: 'bottom',
-            navContainer: '.slider-nav',
-            navAsThumbnails: true,
-
-            items: 2,
-            gutter: 20,
-
-            autoplay: false,
-            autoplayTimeout: 3500,
-
-            arrowKeys: true,
-            mouseDrag: true
+        const controls = document.querySelector('.about-controls');
+        tns({
+            container: '.about-gallery',
+            controlsContainer: controls,
+            nav: false,
+            items: 1,
+            gutter: 16,
+            responsive: {600: {items: 2}, 1000: {items: 3}},
+            mouseDrag: true,
+            speed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300
         });
+        controls.hidden = false;
     </script>
 {% endblock %}

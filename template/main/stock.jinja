@@ -1,35 +1,32 @@
-{% extends 'main/base.jinja' %}
+{% extends 'main/stocks.jinja' %}
 
-
-{% block title %}Акции{% endblock %}
-
-
-{% block links %}
-    <link rel="stylesheet" href="{{ static( 'main/css/src/stock.css' ) }}">
-{% endblock %}
-
+{% block title %}{{ stock.name }} | Акции{% endblock %}
 
 {% block main %}
-    <h2 class="h2 text-center font-comfortaa-500 ">{{ stock.name }}</h2>
-
-   <div class="block-stock">
-
-       <img class="part-stock_image" src="{{ stock.image.url }}" alt="">
-
-      <div class="block-stock-text">
-
-       <p class="text-center font-comfortaa-400">{{ stock.description }}</p>
-
-       <p class="text-center font-comfortaa-400">{{ stock.condition }}</p>
-
-       <p class="text-center font-comfortaa-400">Скидка {{ stock.discount }}%</p>
-
-      </div>
-   </div>
-            <div class="stock-buttons">
-                <input class="stock-buttons" type="submit" value="" />
+    <a class="card-back" href="{{ url('stocks') }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Все акции</a>
+    <article class="card-detail">
+        <div>
+            {% if stock.image %}
+                <img class="card-detail__image" src="{{ stock.image.url }}" alt="">
+            {% endif %}
+            <div class="card-detail__terms">
+                <strong>
+                    {% if today > stock.date_end %}Акция завершена
+                    {% elif today < stock.date_start %}Скоро
+                    {% else %}Акция действует{% endif %}
+                </strong>
+                {% include 'main/_parts/stock_dates.jinja' %}
+                {% if stock.discount > 0 %}<span>Скидка {{ stock.discount }}%</span>{% endif %}
             </div>
-
         </div>
-    </div>
+        <div class="card-detail__copy">
+            <h1 class="font-comfortaa-500">{{ stock.name }}</h1>
+            <p>{{ stock.description or stock.short_text }}</p>
+            {% if stock.condition %}
+                <h2 class="font-comfortaa-500">Условия акции</h2>
+                <p>{{ stock.condition }}</p>
+            {% endif %}
+            <a class="btn card__link" href="{{ url('catalog') }}">Перейти в каталог</a>
+        </div>
+    </article>
 {% endblock %}

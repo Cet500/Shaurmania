@@ -1,4 +1,6 @@
 from django.db import models as m
+from imagekit.models import ImageSpecField
+from imagekit.processors import ResizeToFill
 from slugify import slugify
 
 
@@ -17,6 +19,8 @@ class Location( m.Model ):
 	city        = m.CharField( max_length = 30, verbose_name = 'Город' )
 	address     = m.CharField( max_length = 60, verbose_name = 'Адрес' )
 	picture     = m.ImageField( upload_to = 'locations', verbose_name = 'Изображение' )
+	preview     = ImageSpecField(source='picture', processors=[ResizeToFill(800, 450)],
+	                             format='WEBP', options={'quality': 84})
 	timeline    = m.CharField( max_length = 3, default = 'NOW', choices = TIME_VARIANTS, verbose_name = 'Время' )
 	contacts    = m.CharField( max_length = 60, verbose_name = 'Контакты' )
 	open_hours  = m.TimeField( verbose_name = 'Начало' )

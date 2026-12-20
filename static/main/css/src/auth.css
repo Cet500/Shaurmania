@@ -1,0 +1,173 @@
+.main {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: calc(100svh - 54px);
+    padding: 28px 0;
+    background: #e7ae70;
+}
+
+.main::before, .main::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+    background: url("../../img/bg/auth-desktop.jpg") 28% center / cover no-repeat;
+    filter: blur(2px);
+}
+
+/* Keep the food and logo visible when the viewport crops the wide photo. */
+.main::after {
+    background-position: 84% center;
+    mask-image: linear-gradient(to right, transparent 44%, black 56%);
+}
+
+.main__inner {
+    box-sizing: border-box;
+    margin: 0 auto;
+    background: transparent;
+    padding: 0;
+}
+
+.auth-card {
+    box-sizing: border-box;
+    width: min(100%, 450px);
+    margin: 0 auto;
+    border-radius: 20px;
+    border: 2px solid var(--clr-orange);
+    background: white;
+    box-shadow: 0 12px 40px #48270038;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.auth-card h1 {
+    text-align: center;
+    font-size: clamp(23px, 5vw, 29px);
+    padding: 22px 10px;
+    background: linear-gradient(110deg, #fff5e3, var(--clr-sand-w40));
+}
+
+.auth-form {
+    display: grid;
+    gap: 16px;
+    padding: clamp(16px, 4vw, 26px);
+}
+
+.auth-field { min-width: 0; }
+
+.auth-field label {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.auth-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid #c9bdae;
+    border-radius: 12px;
+    color: var(--clr-orange-d40);
+}
+
+.auth-input:focus-within {
+    border-color: var(--clr-orange);
+    box-shadow: 0 0 0 2px #ffb42955;
+}
+
+.auth-input > i {
+    width: 40px;
+    text-align: center;
+}
+
+.auth-input input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    font: inherit;
+    border: 0;
+    outline: none;
+    border-radius: inherit;
+    background: transparent;
+}
+
+.auth-input button {
+    background: transparent;
+    color: inherit;
+    font-size: 17px;
+    cursor: pointer;
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 12px;
+}
+
+.auth-input button:hover { background: #fff3da; }
+
+.auth-errors {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #a32e16;
+    margin-top: 6px;
+}
+
+.auth-submit {
+    border: 0;
+    border-radius: 24px;
+    padding: 12px 6px;
+    min-height: 48px;
+    background: var(--clr-sand);
+    color: #281500;
+    font: inherit;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.auth-submit:hover { background: var(--clr-orange); }
+
+.auth-card > p {
+    text-align: center;
+    font-size: 14px;
+    margin: 0 16px 22px;
+    line-height: 1.65;
+}
+
+.auth-card a {
+    color: var(--clr-orange-d40);
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 979px) {
+    .main { min-height: calc(100svh - 60px); }
+}
+
+@media (orientation: portrait) {
+    .main { padding: clamp(110px, 50vw, 245px) 0 clamp(100px, 40vw, 215px); }
+    .main::before, .main::after {
+        inset: -4px;
+        background-image: url("../../img/bg/auth-mobile.jpg");
+        background-position: 18% 40%;
+        filter: blur(1.3px);
+    }
+    .main::after {
+        background-position: right 35%;
+        background-size: 100% auto;
+        mask-image: linear-gradient(to bottom, black 31%, transparent 52%);
+    }
+}
+
+@media (max-width: 700px) {
+    .main__inner { width: calc(100% - 32px); }
+    .auth-card h1 { padding: 16px 8px; }
+    .auth-form { gap: 12px; }
+    .auth-card > p { margin-bottom: 16px; }
+}
+
+@media (max-width: 500px) and (orientation: portrait) {
+    .main::after { background-position: right top; }
+    .main::before { background-position: left bottom; background-size: 100% auto; }
+    .main::after { mask-image: linear-gradient(to bottom, black 44%, transparent 56%); }
+}

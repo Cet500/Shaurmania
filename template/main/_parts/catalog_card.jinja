@@ -1,0 +1,19 @@
+<article class="content-card">
+    {% if food.picture %}
+        <img class="catalog-photo" src="{{ food.picture.url }}" alt="" loading="lazy">
+    {% endif %}
+    <div class="card__body">
+        <h3 class="font-comfortaa-500">
+            <a class="catalog-title" href="{{ url('product', slug=food.slug) }}">{{ food.name }}</a>
+        </h3>
+        <p>{{ food.short_text or food.compound }}</p>
+        <div class="card__bottom">
+            <strong>{{ food.price }} ₽ <span>{{ food.weight }} г</span></strong>
+            <div class="catalog-actions">
+                <a class="btn catalog-details" href="{{ url('product', slug=food.slug) }}"
+                   aria-label="Подробнее о блюде «{{ food.name }}»">Подробнее</a>
+                {% include 'main/_parts/cart_controls.jinja' %}
+            </div>
+        </div>
+    </div>
+</article>

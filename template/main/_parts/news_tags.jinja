@@ -1,0 +1,8 @@
+{% set tags = news.tags.all() %}
+{% if tags %}
+    <div class="news-tags">
+        {% for tag in tags %}
+            <a href="{{ url('news_by_tag', tag_slug=tag.slug) }}">#{{ tag.name }}</a>
+        {% endfor %}
+    </div>
+{% endif %}

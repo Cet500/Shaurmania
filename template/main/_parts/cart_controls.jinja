@@ -1,0 +1,19 @@
+{% if food.is_available %}
+    {% set qty = cart_quantities.get(food.id, 0) %}
+    <div class="catalog-cart" data-cart-controls="{{ food.id }}">
+        <a class="btn catalog-add" href="{{ url('cart_add', food.id) }}"
+           data-cart-action="add" {% if qty %}hidden{% endif %}>
+            <i class="fa-solid fa-basket-shopping-simple" aria-hidden="true"></i>
+            В корзину
+        </a>
+        <div class="catalog-quantity" {% if not qty %}hidden{% endif %}>
+            <a href="{{ url('cart_remove', food.id) }}" data-cart-action="remove"
+               aria-label="Убрать одну порцию «{{ food.name }}»">−</a>
+            <output aria-label="В корзине">{{ qty }}</output>
+            <a href="{{ url('cart_add', food.id) }}" data-cart-action="add"
+               aria-label="Добавить одну порцию «{{ food.name }}»">+</a>
+        </div>
+    </div>
+{% else %}
+    <span>Временно недоступно</span>
+{% endif %}

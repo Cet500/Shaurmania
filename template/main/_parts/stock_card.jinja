@@ -1,0 +1,19 @@
+<article class="content-card">
+    <div class="card__art">
+        {% if stock.image %}
+            <img src="{{ stock.preview.url }}" alt="" loading="lazy">
+        {% endif %}
+        {% if stock.discount > 0 %}
+            <span class="card__discount">−{{ stock.discount }}%</span>
+        {% endif %}
+    </div>
+    <div class="card__body">
+        <h3 class="font-comfortaa-500">{{ stock.name }}</h3>
+        {% if stock.short_text %}<p>{{ stock.short_text }}</p>{% endif %}
+        <div class="card__bottom">
+            {% include 'main/_parts/stock_dates.jinja' %}
+            <a class="btn card__link" href="{{ url('stock', slug=stock.slug) }}"
+               aria-label="Подробнее об акции «{{ stock.name }}»">Подробнее</a>
+        </div>
+    </div>
+</article>

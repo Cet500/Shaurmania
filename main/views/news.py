@@ -7,8 +7,8 @@ from main.models import News, NewsTag
 
 
 def news( request, tag_slug=None ):
-	news_list   = News.objects.filter(is_shown=True).order_by('-created_at')
-	all_tags    = NewsTag.objects.all()
+	news_list   = News.objects.filter(is_shown=True).prefetch_related('tags').order_by('-created_at')
+	all_tags    = NewsTag.objects.filter(news__is_shown=True).distinct().order_by('name')
 	current_tag = None
 
 	if tag_slug:
@@ -36,7 +36,7 @@ def news( request, tag_slug=None ):
 
 
 def news_detail( request, slug ):
-	news_detail = News.objects.get( slug = slug )
+	news_detail = get_object_or_404(News, slug=slug, is_shown=True)
 
 	ctx = {
 		'news_detail': news_detail,

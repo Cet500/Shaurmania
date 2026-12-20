@@ -5,20 +5,23 @@
 
 
 {% block links %}
-	<link rel="stylesheet" href="{{ static( 'main/css/_parts/news.css' ) }}">
+	<link rel="stylesheet" href="{{ static( 'main/css/lib/content_cards.css' ) }}">
 	<link rel="stylesheet" href="{{ static( 'main/css/_parts/pagination.css' ) }}">
 {% endblock %}
 
 
 {% block main %}
-    <h2 class="h1 text-center font-comfortaa-500">
-	    Новости
-        {% if current_tag %}
-        	| {{ current_tag.name }}
-        {% endif %} 
-    </h2>
-
-	<div data-pagination-container="news-list-container">
+    <h1 class="h1 text-center font-comfortaa-500">Новости</h1>
+    {% if all_tags or current_tag %}
+        <nav class="news-topics" aria-label="Темы новостей">
+            <a href="{{ url('news') }}" {% if not current_tag %}aria-current="page"{% endif %}>Все новости</a>
+            {% for tag in all_tags %}
+                <a href="{{ url('news_by_tag', tag_slug=tag.slug) }}"
+                   {% if tag == current_tag %}aria-current="page"{% endif %}>{{ tag.name }}</a>
+            {% endfor %}
+        </nav>
+    {% endif %}
+    <div data-pagination-container="news-list-container">
 		{% include 'main/_parts/news_list.jinja' %}
 		{% include 'main/_parts/pagination.jinja' %}
 	</div>

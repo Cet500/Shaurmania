@@ -12,7 +12,7 @@
             <div class="form__row">
                 <i class="form__icon fas fa-search"></i>
                 <label>
-                    <input class="form__input" type="text" name="search" placeholder="Найти..." required />
+                    <input class="form__input" type="text" name="search" value="{{ query }}" placeholder="Найти..." required />
                 </label>
             </div>
 
@@ -26,13 +26,7 @@
 
     <h2 class="h2 text-center">{{ search }}</h2>
 
-    <div class="block block-columns block-columns-3">
-        {% for row in finded_rows %}
-
-            <div class="block-columns-item grad-sand-orange block-search">
-               <a href="{{ url( 'product', slug=row.slug ) }}">{{ row.name }}</a>
-            </div>
-        {% endfor %}
-    </div>
-
+    {% if shaurma %}
+        {% include 'main/_parts/product_grid.jinja' %}
+    {% endif %}
 {% endblock %}

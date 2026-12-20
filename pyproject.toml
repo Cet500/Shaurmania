@@ -25,6 +25,7 @@ dependencies = [
     "pytest-django==4.14.0",
     "python-slugify==9.2.1",
     "requests==2.34.2",
+    "snowballstemmer==3.2.1",
     "ua-parser-py==1.0.37",
     "waitress==3.0.2",
 ]

@@ -1,7 +1,7 @@
-<div class="block-content grad-orange-red">
+<div class="cards-grid">
     {% for news in page_obj %}
         {% include 'main/_parts/news_short.jinja' %}
     {% else %}
-        <h2>Новостей нет, невероятно, но факт.</h2>
+        <p class="cards-empty">Пока нет публикаций.</p>
     {% endfor %}
 </div>

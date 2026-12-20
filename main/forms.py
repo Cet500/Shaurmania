@@ -4,7 +4,7 @@ from .models import User
 
 
 class SignUpForm(UserCreationForm):
-    name      = forms.CharField( widget = forms.TextInput( attrs = { 'class': 'form__input' } ), max_length = 60 )
+    name      = forms.CharField(widget=forms.TextInput(attrs={'class': 'form__input'}), max_length=40)
     username  = forms.CharField(widget=forms.TextInput(attrs={'class': 'form__input'}), max_length=60)
     email     = forms.EmailField(widget=forms.EmailInput(attrs={'class': 'form__input', 'autocomplete': 'off'}), max_length=254)
     password1 = forms.CharField(widget=forms.PasswordInput(attrs={'class': 'form__input', 'autocomplete': 'new-password'}), max_length=60)
@@ -22,7 +22,7 @@ class SignUpForm(UserCreationForm):
 
     class Meta:
         model = User
-        fields = ('username', 'email', 'password1', 'password2')
+        fields = ('name', 'username', 'email', 'password1', 'password2')
 
 
 class LoginForm(AuthenticationForm):
